@@ -1,0 +1,8 @@
+{
+  "taskId": "T5",
+  "title": "Single-source control query",
+  "summary": "HeroSlide findFirst control workload over a single SQL datasource.",
+  "datasetId": "D3",
+  "schemaId": "hospital",
+  "expectedOutcome": "conforms"
+}

@@ -1,0 +1,10 @@
+import {codegen} from "@graphql-codegen/core";
+import * as ts from "@graphql-codegen/typescript";
+import * as operations from "@graphql-codegen/typescript-operations";
+import * as documents from "@graphql-codegen/typed-document-node";
+import {parse,buildSchema,printSchema} from "graphql";
+import {readFileSync,writeFileSync} from "node:fs";
+const schema=buildSchema(readFileSync(new URL("./schema.graphql",import.meta.url),"utf8"));
+const source=readFileSync(new URL("./operations.graphql",import.meta.url),"utf8");
+const output=await codegen({filename:"generated.ts",schema:parse(printSchema(schema)),documents:[{location:"operations.graphql",document:parse(source)}],config:{avoidOptionals:true,skipTypename:true,useTypeImports:true,scalars:{SafeInt:{input:"number",output:"number"}}},plugins:[{typescript:{}},{operations:{}},{documents:{}}],pluginMap:{typescript:ts,operations,documents}});
+writeFileSync(new URL("./generated.ts",import.meta.url),output);

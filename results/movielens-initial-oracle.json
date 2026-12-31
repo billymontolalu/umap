@@ -1,0 +1,35 @@
+{
+  "run": "2026-10-03-movielens-comparison-r2",
+  "cases": [
+    {
+      "name": "history-page-0",
+      "expectedHash": "d1ec81706501a07935d63553b6be47649afd6189a40df83c42beabfee90d77aa",
+      "actualHash": "d1ec81706501a07935d63553b6be47649afd6189a40df83c42beabfee90d77aa",
+      "passed": true
+    },
+    {
+      "name": "history-page-20",
+      "expectedHash": "7dfcec64ff2d2c9f7bf874ace8cc5f51618f88b9951cf411b65673a7f56514e3",
+      "actualHash": "7dfcec64ff2d2c9f7bf874ace8cc5f51618f88b9951cf411b65673a7f56514e3",
+      "passed": true
+    },
+    {
+      "name": "null-presence-false",
+      "expectedHash": "040b20def7ea56fb585d96c1139cedfbfadc855528fcc670b22401eb23053898",
+      "actualHash": "040b20def7ea56fb585d96c1139cedfbfadc855528fcc670b22401eb23053898",
+      "passed": true
+    },
+    {
+      "name": "null-presence-true",
+      "expectedHash": "7aa41bb5e4d2cb8233a4698f889b54ce59775ccb64856f254b2f2d9811e5bf46",
+      "actualHash": "7aa41bb5e4d2cb8233a4698f889b54ce59775ccb64856f254b2f2d9811e5bf46",
+      "passed": true
+    },
+    {
+      "name": "relation-filtered-page",
+      "expectedHash": "56fdd15b52b00bac8ed1ff8d3ff8fcb918599868988b66315b0ab34e14370c56",
+      "actualHash": "56fdd15b52b00bac8ed1ff8d3ff8fcb918599868988b66315b0ab34e14370c56",
+      "passed": true
+    }
+  ]
+}

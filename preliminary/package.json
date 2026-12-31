@@ -1,0 +1,36 @@
+{
+  "name": "umap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "eval:aggregate": "bun run scripts/experiments/aggregate-paper-results.ts",
+    "benchmark:cross-source": "bun run src/cli/benchmark-cross-source.ts",
+    "benchmark:d5-social": "bun run src/cli/benchmark-d5-social.ts",
+    "eval:benchmark:suite": "bun run scripts/experiments/run-benchmark-suite.ts",
+    "eval:baseline:tasks": "bun run scripts/experiments/run-baseline-tasks.ts",
+    "eval:paper:snapshot": "bun run scripts/experiments/run-paper-snapshot.ts",
+    "eval:render:witness": "bun run scripts/experiments/render-type-witness.ts",
+    "eval:validate:scalar-differential": "bun run scripts/experiments/run-scalar-differential.ts",
+    "eval:validate:scalar-negative": "bun run scripts/experiments/run-negative-scalar-validation.ts",
+    "eval:validate:schema-negative": "bun run scripts/experiments/run-negative-schema-validation.ts",
+    "eval:validate:bounded": "bun run scripts/experiments/run-bounded-validation.ts",
+    "eval:validate:seeded": "bun run scripts/experiments/run-seeded-validation.ts",
+    "eval:validate:suite": "bun run scripts/experiments/run-validation-suite.ts",
+    "eval:write:manifest": "bun run scripts/experiments/write-env-manifest.ts",
+    "generate:example": "bun run src/cli/generate-client.ts examples/schema/social-app.umap",
+    "generate:d5": "bun run src/cli/generate-client.ts examples/schema/d5-social.umap",
+    "generate:hospital": "bun run src/cli/generate-client.ts examples/schema/hospital.umap",
+    "graph:example": "bun run src/cli/print-graph.ts examples/schema/social-app.umap",
+    "plan:example": "bun run src/cli/print-plan.ts examples/schema/social-app.umap User findMany '{\"select\":{\"id\":true,\"email\":true,\"profile\":{\"select\":{\"bio\":true}},\"sessions\":{\"select\":{\"id\":true}}}}'",
+    "validate:example": "bun run src/cli/validate-schema.ts examples/schema/social-app.umap",
+    "parse:example": "bun run src/cli/print-ast.ts examples/schema/social-app.umap"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "bun-types": "^1.3.11"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.1",
+    "neo4j-driver": "^6.0.1"
+  }
+}

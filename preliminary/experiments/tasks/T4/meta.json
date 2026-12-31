@@ -1,0 +1,8 @@
+{
+  "taskId": "T4",
+  "title": "Canonical scalar normalization",
+  "summary": "Decimal normalization across SQL, MongoDB, and Neo4j into one client-visible string representation.",
+  "datasetId": "D0",
+  "schemaId": "scalar-mapping",
+  "expectedOutcome": "conforms"
+}

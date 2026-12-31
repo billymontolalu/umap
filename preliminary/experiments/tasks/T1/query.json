@@ -1,0 +1,24 @@
+{
+  "modelName": "User",
+  "action": "findMany",
+  "args": {
+    "orderBy": {
+      "id": "asc"
+    },
+    "select": {
+      "id": true,
+      "email": true,
+      "profile": {
+        "select": {
+          "bio": true
+        }
+      },
+      "sessions": {
+        "select": {
+          "id": true,
+          "device": true
+        }
+      }
+    }
+  }
+}

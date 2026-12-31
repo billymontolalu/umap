@@ -1,0 +1,23 @@
+datasource sql {
+  provider = "postgresql"
+  url = env("SQL_URL")
+}
+
+datasource doc {
+  provider = "mongodb"
+  url = env("DOC_URL")
+}
+
+model User {
+  id Int @id
+  profile Profile? @relation("UserProfile")
+
+  @@source(sql, kind: "table", name: "users", schema: "public")
+}
+
+model Profile {
+  id Int @id
+  user User? @relation("UserProfile")
+
+  @@source(doc, kind: "collection", name: "profiles")
+}

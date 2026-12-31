@@ -1,0 +1,20 @@
+{
+  "modelName": "Person",
+  "action": "findMany",
+  "args": {
+    "where": {
+      "graphProfile": {
+        "knowsCount": 20
+      },
+      "activityBundle": {
+        "activitySummary": {
+          "primaryTag": "Databases"
+        }
+      }
+    },
+    "select": {
+      "id": true,
+      "firstName": true
+    }
+  }
+}

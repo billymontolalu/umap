@@ -1,0 +1,34 @@
+{
+  "runId": "2026-04-05-pilot-d5-schema",
+  "suite": "validation",
+  "scriptName": "run-negative-schema-validation",
+  "argv": [
+    "--run-id=2026-04-05-pilot-d5-schema",
+    "--json"
+  ],
+  "cwd": ".",
+  "createdAt": "2026-04-05T08:23:55.391Z",
+  "git": {
+    "commit": "0b942add16720f1c9bd3cc3e063bbd363b8ac861",
+    "branch": "main"
+  },
+  "selection": {
+    "taskIds": [],
+    "datasetIds": [],
+    "schemaIds": [
+      "negative-schema-v1"
+    ],
+    "sampleIds": [
+      "SNEG1",
+      "SNEG2",
+      "SNEG3",
+      "SNEG4",
+      "SNEG5",
+      "SNEG6"
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "tasks": []
+}

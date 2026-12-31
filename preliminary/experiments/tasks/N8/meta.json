@@ -1,0 +1,8 @@
+{
+  "taskId": "N8",
+  "title": "Negative D5 findUnique multi-field where",
+  "summary": "Invalid D5 findUnique query that supplies multiple root where fields and must be rejected by the planner.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "rejects"
+}

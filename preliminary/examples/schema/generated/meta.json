@@ -1,0 +1,418 @@
+{
+  "datasources": {
+    "appSql": {
+      "name": "appSql",
+      "provider": "postgresql",
+      "providerKind": "sql",
+      "config": {
+        "provider": "postgresql",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "APP_SQL_URL"
+            }
+          ]
+        }
+      }
+    },
+    "socialGraph": {
+      "name": "socialGraph",
+      "provider": "neo4j",
+      "providerKind": "neo4j",
+      "config": {
+        "provider": "neo4j",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "SOCIAL_GRAPH_URL"
+            }
+          ]
+        },
+        "username": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "SOCIAL_GRAPH_USER"
+            }
+          ]
+        },
+        "password": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "SOCIAL_GRAPH_PASS"
+            }
+          ]
+        }
+      }
+    },
+    "sessionStore": {
+      "name": "sessionStore",
+      "provider": "mongodb",
+      "providerKind": "mongodb",
+      "config": {
+        "provider": "mongodb",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "SESSION_STORE_URL"
+            }
+          ]
+        },
+        "database": "app"
+      }
+    }
+  },
+  "enums": {},
+  "types": {
+    "SessionLocation": {
+      "name": "SessionLocation",
+      "fields": {
+        "city": {
+          "name": "city",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "countryCode": {
+          "name": "countryCode",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "country_code"
+        }
+      }
+    },
+    "SessionMeta": {
+      "name": "SessionMeta",
+      "fields": {
+        "ipAddress": {
+          "name": "ipAddress",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "ip_address"
+        },
+        "platform": {
+          "name": "platform",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "location": {
+          "name": "location",
+          "kind": "type",
+          "type": "SessionLocation",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        }
+      }
+    }
+  },
+  "models": {
+    "User": {
+      "name": "User",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "appSql",
+        "provider": "postgresql",
+        "providerKind": "sql",
+        "kind": "table",
+        "name": "users",
+        "schema": "public"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "email": {
+          "name": "email",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "fullName": {
+          "name": "fullName",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "full_name"
+        },
+        "profile": {
+          "name": "profile",
+          "kind": "relation",
+          "type": "Profile",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "UserProfile",
+            "targetModel": "Profile",
+            "owner": false,
+            "sourceFields": [],
+            "targetFields": [],
+            "crossSource": true
+          }
+        },
+        "sessions": {
+          "name": "sessions",
+          "kind": "relation",
+          "type": "Session",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "UserSessions",
+            "targetModel": "Session",
+            "owner": false,
+            "sourceFields": [],
+            "targetFields": [],
+            "crossSource": true
+          }
+        }
+      },
+      "indexes": []
+    },
+    "Profile": {
+      "name": "Profile",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "socialGraph",
+        "provider": "neo4j",
+        "providerKind": "neo4j",
+        "kind": "node",
+        "name": "Profile"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "profile_id"
+        },
+        "userId": {
+          "name": "userId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": false,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "bio": {
+          "name": "bio",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "skills": {
+          "name": "skills",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "user": {
+          "name": "user",
+          "kind": "relation",
+          "type": "User",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "UserProfile",
+            "targetModel": "User",
+            "owner": true,
+            "sourceFields": [
+              "userId"
+            ],
+            "targetFields": [
+              "id"
+            ],
+            "crossSource": true
+          }
+        }
+      },
+      "indexes": []
+    },
+    "Session": {
+      "name": "Session",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "sessionStore",
+        "provider": "mongodb",
+        "providerKind": "mongodb",
+        "kind": "collection",
+        "name": "sessions"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "_id"
+        },
+        "userId": {
+          "name": "userId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "device": {
+          "name": "device",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "meta": {
+          "name": "meta",
+          "kind": "type",
+          "type": "SessionMeta",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "history": {
+          "name": "history",
+          "kind": "type",
+          "type": "SessionMeta",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "expiresAt": {
+          "name": "expiresAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "user": {
+          "name": "user",
+          "kind": "relation",
+          "type": "User",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "UserSessions",
+            "targetModel": "User",
+            "owner": true,
+            "sourceFields": [
+              "userId"
+            ],
+            "targetFields": [
+              "id"
+            ],
+            "crossSource": true
+          }
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "userId"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  },
+  "typeOrder": [
+    "SessionLocation",
+    "SessionMeta"
+  ],
+  "modelOrder": [
+    "User",
+    "Profile",
+    "Session"
+  ]
+}

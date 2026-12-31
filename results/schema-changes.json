@@ -1,0 +1,2646 @@
+{
+  "status": "passed",
+  "startedAt": "2026-10-02T01:11:21.862Z",
+  "evidence": "live-generated-client-schema-changes",
+  "cases": [
+    {
+      "name": "identity-before-vs-scalar-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-before-vs-relation-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-before-vs-key-bigint",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-before-vs-cardinality-many",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-scalar-required-vs-before",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-scalar-required-vs-relation-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-scalar-required-vs-key-bigint",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-scalar-required-vs-cardinality-many",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-relation-required-vs-before",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-relation-required-vs-scalar-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-relation-required-vs-key-bigint",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-relation-required-vs-cardinality-many",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-key-bigint-vs-before",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-key-bigint-vs-scalar-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-key-bigint-vs-relation-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-key-bigint-vs-cardinality-many",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-cardinality-many-vs-before",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-cardinality-many-vs-scalar-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-cardinality-many-vs-relation-required",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "identity-cardinality-many-vs-key-bigint",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: umap_contract_mismatch: regenerate the client from the runtime schema; supplied runtimes must expose matching contractIdentity."
+    },
+    {
+      "name": "before-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ]
+    },
+    {
+      "name": "before-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ]
+    },
+    {
+      "name": "dynamic-false-field-omitted",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "nickname": "name0"
+        },
+        {
+          "nickname": null
+        }
+      ],
+      "actual": [
+        {
+          "nickname": "name0"
+        },
+        {
+          "nickname": null
+        }
+      ]
+    },
+    {
+      "name": "dynamic-true-field-present",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0"
+        },
+        {
+          "id": 2,
+          "nickname": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0"
+        },
+        {
+          "id": 2,
+          "nickname": null
+        }
+      ]
+    },
+    {
+      "name": "scalar-required-old-data-umap",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "result_required_field_missing",
+      "error": "ResultContractError: Read result violates result_required_field_missing at \"User.nickname\"."
+    },
+    {
+      "name": "scalar-required-old-data-b2",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [],\n    \"message\": \"Invalid input: expected string, received null\"\n  }\n]"
+    },
+    {
+      "name": "relation-required-old-data-umap",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "runtime_required_relation_missing",
+      "error": "RuntimeExecutionError: Required relation \"User.profile\" did not resolve to a target row."
+    },
+    {
+      "name": "relation-required-old-data-b2",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: b2_required_relation"
+    },
+    {
+      "name": "required-unselected-field",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ],
+      "actual": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "name": "scalar-required-repaired-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "scalar-required-repaired-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "scalar-required-b2-stale-weaker-output-accepts",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "relation-required-repaired-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "relation-required-repaired-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "relation-required-b2-stale-weaker-output-accepts",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "nullable-after-repair-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "nullable-after-repair-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": {
+            "id": "p1",
+            "bio": "bio1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cardinality-many-zero-and-two-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            },
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            },
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": []
+        }
+      ]
+    },
+    {
+      "name": "cardinality-many-zero-and-two-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            },
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            },
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": []
+        }
+      ]
+    },
+    {
+      "name": "many-to-singular-umap",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "runtime_singular_relation_multiple_rows",
+      "error": "RuntimeExecutionError: Singular relation \"User.profile\" resolved to more than one target row."
+    },
+    {
+      "name": "many-to-singular-b2",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: b2_duplicate_singular"
+    },
+    {
+      "name": "b2-many-partial-old-resolver",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: b2_duplicate_singular"
+    },
+    {
+      "name": "b2-many-partial-old-output",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "[\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      0,\n      \"profile\"\n    ],\n    \"message\": \"Invalid input: expected object, received array\"\n  },\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      1,\n      \"profile\"\n    ],\n    \"message\": \"Invalid input: expected object, received array\"\n  }\n]"
+    },
+    {
+      "name": "cardinality-many-one-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cardinality-many-one-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nickname": "name1",
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": [
+            {
+              "id": "p1",
+              "bio": "bio1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "key-bigint-adjacent-exact-umap",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": {
+            "$bigint": "9007199254740992"
+          },
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": {
+            "$bigint": "9007199254740993"
+          },
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ],
+      "actual": [
+        {
+          "id": {
+            "$bigint": "9007199254740992"
+          },
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": {
+            "$bigint": "9007199254740993"
+          },
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ]
+    },
+    {
+      "name": "key-bigint-adjacent-exact-b2",
+      "outcome": "equal",
+      "passed": true,
+      "expected": [
+        {
+          "id": {
+            "$bigint": "9007199254740992"
+          },
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": {
+            "$bigint": "9007199254740993"
+          },
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ],
+      "actual": [
+        {
+          "id": {
+            "$bigint": "9007199254740992"
+          },
+          "nickname": "name0",
+          "entries": [
+            {
+              "id": "e0",
+              "value": "value0"
+            }
+          ],
+          "profile": {
+            "id": "p0",
+            "bio": "bio0"
+          }
+        },
+        {
+          "id": {
+            "$bigint": "9007199254740993"
+          },
+          "nickname": null,
+          "entries": [
+            {
+              "id": "e1",
+              "value": "value1"
+            }
+          ],
+          "profile": null
+        }
+      ]
+    },
+    {
+      "name": "stale-int-schema-umap",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "scalar_int_invalid_value",
+      "error": "ScalarNormalizationError: Value is outside the accepted domain (scalar_int_invalid_value)."
+    },
+    {
+      "name": "stale-int-schema-b2",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: b2_unsafe_key"
+    },
+    {
+      "name": "b2-bigint-partial-decoder",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "Error: b2_unsafe_key"
+    },
+    {
+      "name": "b2-bigint-partial-output",
+      "outcome": "rejected",
+      "passed": true,
+      "code": "",
+      "error": "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      0,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected number, received bigint\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      1,\n      \"id\"\n    ],\n    \"message\": \"Invalid input: expected number, received bigint\"\n  }\n]"
+    },
+    {
+      "name": "one-sided-key-domain-schema",
+      "passed": true,
+      "outcome": "rejected",
+      "diagnostics": [
+        {
+          "severity": "error",
+          "code": "cross_source_relation_type_mismatch",
+          "message": "Relasi lintas source \"Entry.user\" memiliki join key \"Entry.userId\" dan \"User.id\" dengan type yang berbeda.",
+          "span": {
+            "start": 452,
+            "end": 507,
+            "line": 15,
+            "column": 12
+          }
+        },
+        {
+          "severity": "warning",
+          "code": "cross_source_relation_source_field_not_indexed",
+          "message": "Field source \"Entry.userId\" pada relasi lintas source sebaiknya diindeks dengan @@index([userId]) atau dibuat @unique.",
+          "span": {
+            "start": 416,
+            "end": 426,
+            "line": 13,
+            "column": 2
+          }
+        },
+        {
+          "severity": "error",
+          "code": "cross_source_relation_type_mismatch",
+          "message": "Relasi lintas source \"Profile.user\" memiliki join key \"Profile.userId\" dan \"User.id\" dengan type yang berbeda.",
+          "span": {
+            "start": 638,
+            "end": 694,
+            "line": 22,
+            "column": 12
+          }
+        },
+        {
+          "severity": "warning",
+          "code": "cross_source_relation_source_field_not_indexed",
+          "message": "Field source \"Profile.userId\" pada relasi lintas source sebaiknya diindeks dengan @@index([userId]) atau dibuat @unique.",
+          "span": {
+            "start": 604,
+            "end": 614,
+            "line": 20,
+            "column": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "bigint-first-wrapper",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "id": {
+          "$bigint": "9007199254740992"
+        },
+        "nickname": "name0",
+        "entries": [
+          {
+            "id": "e0",
+            "value": "value0"
+          }
+        ],
+        "profile": {
+          "id": "p0",
+          "bio": "bio0"
+        }
+      },
+      "actual": {
+        "id": {
+          "$bigint": "9007199254740992"
+        },
+        "nickname": "name0",
+        "entries": [
+          {
+            "id": "e0",
+            "value": "value0"
+          }
+        ],
+        "profile": {
+          "id": "p0",
+          "bio": "bio0"
+        }
+      }
+    },
+    {
+      "name": "bigint-unique-wrapper",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "id": {
+          "$bigint": "9007199254740993"
+        },
+        "nickname": null,
+        "entries": [
+          {
+            "id": "e1",
+            "value": "value1"
+          }
+        ],
+        "profile": null
+      },
+      "actual": {
+        "id": {
+          "$bigint": "9007199254740993"
+        },
+        "nickname": null,
+        "entries": [
+          {
+            "id": "e1",
+            "value": "value1"
+          }
+        ],
+        "profile": null
+      }
+    },
+    {
+      "name": "bigint-absent-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "bigint-absent-unique",
+      "outcome": "equal",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "native-page-base-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      }
+    },
+    {
+      "name": "native-page-base-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-base-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-base-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": 1,
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": 1,
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      }
+    },
+    {
+      "name": "native-page-base-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": 2,
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": 2,
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-base-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-bigint-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlt7IiR0eXBlIjoiQmlnSW50IiwidmFsdWUiOiI5MDA3MTk5MjU0NzQwOTkyIn1dfQ"
+      },
+      "actual": {
+        "items": [
+          {
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlt7IiR0eXBlIjoiQmlnSW50IiwidmFsdWUiOiI5MDA3MTk5MjU0NzQwOTkyIn1dfQ"
+      }
+    },
+    {
+      "name": "native-page-bigint-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-bigint-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-bigint-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": {
+              "$bigint": "9007199254740992"
+            },
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlt7IiR0eXBlIjoiQmlnSW50IiwidmFsdWUiOiI5MDA3MTk5MjU0NzQwOTkyIn1dfQ"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": {
+              "$bigint": "9007199254740992"
+            },
+            "nickname": "name0",
+            "entries": [
+              {
+                "id": "e0",
+                "value": "value0"
+              }
+            ],
+            "profile": {
+              "id": "p0",
+              "bio": "bio0"
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlVzZXIiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlt7IiR0eXBlIjoiQmlnSW50IiwidmFsdWUiOiI5MDA3MTk5MjU0NzQwOTkyIn1dfQ"
+      }
+    },
+    {
+      "name": "native-page-bigint-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": {
+              "$bigint": "9007199254740993"
+            },
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": {
+              "$bigint": "9007199254740993"
+            },
+            "nickname": null,
+            "entries": [
+              {
+                "id": "e1",
+                "value": "value1"
+              }
+            ],
+            "profile": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-page-bigint-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-base-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      },
+      "actual": {
+        "items": [
+          {
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      }
+    },
+    {
+      "name": "native-entry-page-base-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-base-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-base-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "e0",
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "e0",
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      }
+    },
+    {
+      "name": "native-entry-page-base-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "e1",
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "e1",
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-base-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-base-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      }
+    },
+    {
+      "name": "native-profile-page-base-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-base-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-base-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "p0",
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "p0",
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      }
+    },
+    {
+      "name": "native-profile-page-base-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "p1",
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "p1",
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-base-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      },
+      "actual": {
+        "items": [
+          {
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "e0",
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "e0",
+            "value": "value0",
+            "user": {
+              "nickname": "name0",
+              "profile": {
+                "bio": "bio0"
+              }
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IkVudHJ5Iiwid2hlcmUiOnsiJHR5cGUiOiJVbmRlZmluZWQifSwib3JkZXJCeSI6W3siZmllbGQiOiJpZCIsImRpcmVjdGlvbiI6ImFzYyJ9XSwidmFsdWVzIjpbImUwIl19"
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "e1",
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "e1",
+            "value": "value1",
+            "user": {
+              "nickname": null,
+              "profile": {
+                "bio": "bio1"
+              }
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-entry-page-bigint-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-false-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-false-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-false-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-true-first",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "p0",
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "p0",
+            "bio": "bio0",
+            "user": {
+              "nickname": "name0",
+              "entries": [
+                {
+                  "value": "value0"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6IlByb2ZpbGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsicDAiXX0"
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-true-next",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": "p1",
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": "p1",
+            "bio": "bio1",
+            "user": {
+              "nickname": null,
+              "entries": [
+                {
+                  "value": "value1"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "native-profile-page-bigint-true-empty",
+      "outcome": "equal",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    }
+  ],
+  "hashes": {
+    "scripts/experiments/run-schema-changes.ts": "4521421924970f5c4fb042c5bf433bfa4cb589432f9dd0276ce1e4046c27dade",
+    "experiments/schema-changes/contract.ts": "72dfb81c7310996ccfdeb4a24098f9353e9cd2bb000cfd376c28e9f3dd3cf272",
+    "experiments/composed/schema-change-baseline.ts": "1a1e2f23453d4060ef6afb70084ed55902205fc26d01d984920f413b2307a320",
+    "experiments/comparison/environment.ts": "4aa13228e40f086df65c6a8761c0eec0f1f5067988a0726da50a28680f824680",
+    "experiments/composed/package.json": "dc3ec216a8bfb16ab38cdc1a4c1b734df86516c49501391baba3a375f610c34b",
+    "experiments/composed/bun.lock": "1c586b6a706287d67d74c14105c56ca8aa210e7acaf58a043c0d34e16405d09b",
+    "src/error-format.ts": "a5d2c407fb25ea1bc19bbb9ccfa69d1ee2ff1aac2f71a15da7b3a2073154eeb0",
+    "src/index.ts": "28a161e88035cb0b860f788d0273777a8305b6d70afd572fd0ca4149755aba1e",
+    "src/query-inspect.ts": "4a1676ff3fb64a17f371142960e395463388026dd952151937c9f17e41332e73",
+    "src/planner/write-plan.ts": "18fe5411bcde7f29bd5d1ab543eaf77f72dd5c29467a12ab139391ad2610f8be",
+    "src/planner/query-plan.ts": "bbbbd0935187b1578ae5de4f5295f578b68414eae7f52c1ee08a91367b2e7714",
+    "src/experiments/reference-shape.ts": "53cc78710b1fa06c2761f761dc1c785a728f469a2c6c8dbc64511bf7f6367969",
+    "src/experiments/type-witness.ts": "f1764cea4eb7218208da2b24d680c3abaa56cf083b6123c846971e7ffe9d06f1",
+    "src/runtime/executor.ts": "c344a3215d1b09d2dc2ff09be053e40f65ac94881ccda98fa54d02cebc340f23",
+    "src/runtime/neo4j-connector.ts": "c6a68183762745167c1b534cf98baf95f6ed1a80178b8bc045d2ba0912824e1e",
+    "src/runtime/mongodb-connector.ts": "e452da38546a6d2479e14d338f7e795fb0f89feccfce0b0236dd3af6a1e1f5e5",
+    "src/runtime/connector.ts": "6abc47d19fcedf7d9a4b24f8fb2471a16032ba340d5b780a7b3aaa02f528b0ab",
+    "src/runtime/join-key-contract.ts": "cd66c0756652c2f3fd8797a63e4ee356dfa716957abfe58ba9947a3a8803977c",
+    "src/runtime/scalar-normalization.ts": "88bdbef30649040d1a67025fb94152993bf5ff71e1a027ed70fcb8c5c044482a",
+    "src/runtime/sql-connector.ts": "1930dfa8f4e7c4e62c9fa363c1d81b7114eff186593c618dc338dbe4d3bbc836",
+    "src/runtime/result-contract.ts": "524421dc0e8e8d4ab135ea46d3ffae02071b671010f2457631b773b76281d3f9",
+    "src/runtime/bootstrap.ts": "407679eb048498e7eea2671319615610ef528e4769a8c3e0b679ece56ccdc24d",
+    "src/runtime/memory-connector.ts": "c93791703437da3746c8b74251cbd1bb5af02600d4e3836fa0832de987f4234f",
+    "src/cli/benchmark-cross-source.ts": "13b5ff3ed876ba173c33a5fbdec9acfa36649de8b88061995ae33b736de909fa",
+    "src/cli/print-plan.ts": "4543d70995a994aaf67c76005fe765fdd1917ddb0cbf661197980eb7bb082389",
+    "src/cli/benchmark-d5-social.ts": "eb2469b5f02837e68b1e4786e7a91277809062b4b7de142a123bd9c39ecb1d78",
+    "src/cli/run-query.ts": "85c2198abf78932ceeb87b6a351ac0a0f1ed125a6289afff73a9e6bc89be7e32",
+    "src/cli/validate-schema.ts": "15eaa915419cfcef6d36a652ed4a2d2eded78c3439721926464fc1618c8cd15f",
+    "src/cli/print-graph.ts": "a70e8dcade260a0252865d722c10b7fe3cbd68126e4b861b230e499ee91df7c7",
+    "src/cli/print-ast.ts": "079045cc859b3c033b2f5fd9263f1b1c3adfef8a02980dd721bcc7e2e6b9e6b5",
+    "src/cli/generate-client.ts": "9d29e63e0bfa7e74b3715ac2b5ed410b2fd9bf101917769f26d61732679f8f46",
+    "src/generator/client.ts": "916efa1ddeb7df96f5f81a61b718019af4abcfd3e77bb6eb27055cc643a803d7",
+    "src/schema/lexer.ts": "eee2eea03bba477d329089366a82cb95e823a9a9ab39f464f601aec649436cd7",
+    "src/schema/ast.ts": "0a14941d120a9c387685ab18c2d73550c44544eb7af2738ab074845c0723f926",
+    "src/schema/contract-identity.ts": "87d7771d5715a9455eef6881de80c589c86113b9341503e01d07f2bebcc223f7",
+    "src/schema/validate.ts": "16734d61c1df5030c4d7263f3428ff4f584bb4abd1ab9ed82722777aadf15701",
+    "src/schema/parser.ts": "c4ee32d84307911d41f8a0d449d6beb4ebc7024de81876294a2fa5926b1ee25d",
+    "src/schema/normalize.ts": "16543bba7d73845195471a5ac2154af64a5c39c681a289e0dee39859e2495a0b"
+  },
+  "compile": {
+    "passed": true,
+    "variants": 5,
+    "assertions": "exact selected shapes for UMap and B2, nullable root wrappers, hidden-key exclusion, wrong key input, stale consumers",
+    "compiler": "Version 7.0.2"
+  },
+  "environment": {
+    "images": {
+      "mysql": "mysql:8.4",
+      "mongodb": "mongo:7.0",
+      "neo4j": "neo4j:5.26-community"
+    },
+    "bun": "1.4.2",
+    "architecture": "arm64",
+    "containers": [
+      {
+        "name": "umap-compare-mysql-7124-2c83275f",
+        "imageId": "sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af"
+      },
+      {
+        "name": "umap-compare-mongo-7124-a1488415",
+        "imageId": "sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca"
+      },
+      {
+        "name": "umap-compare-neo4j-7124-561ccff3",
+        "imageId": "sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93"
+      }
+    ],
+    "imageDigests": {
+      "mysql": "[\"mysql@sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af\"]",
+      "mongodb": "[\"mongo@sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca\"]",
+      "neo4j": "[\"neo4j@sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93\"]"
+    },
+    "versions": {
+      "mysql": "8.4.10",
+      "mongodb": "7.0.43",
+      "neo4j": "5.26.31"
+    }
+  },
+  "identityMatrix": {
+    "variants": 5,
+    "mismatchedPairsRejected": 20,
+    "matchedPairsUsedByLiveQueries": 5,
+    "scope": "constructor guard; mismatched pairs have no connectors"
+  },
+  "nativePages": {
+    "cases": 36,
+    "roots": [
+      "mysql",
+      "mongodb",
+      "neo4j"
+    ],
+    "keyDomains": [
+      "Int",
+      "BigInt"
+    ],
+    "selectionId": [
+      false,
+      true
+    ],
+    "scope": "two-row static fixture; first/next/empty pages; no concurrent writes"
+  },
+  "finishedAt": "2026-10-02T01:11:33.102Z"
+}

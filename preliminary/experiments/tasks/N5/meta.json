@@ -1,0 +1,8 @@
+{
+  "taskId": "N5",
+  "title": "Negative D5 select/include conflict",
+  "summary": "Invalid D5 query that mixes select and include on Person and must be rejected by the planner.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "rejects"
+}

@@ -1,0 +1,3 @@
+query Overview { overview { id email profile { bio } sessions { id device } } }
+query FilteredPage { filteredPage { id email } }
+query SqlControl { sqlControl { id email } }

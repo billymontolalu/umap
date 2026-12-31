@@ -1,0 +1,8 @@
+scalar SafeInt
+type Movie { title: String! releaseDate: String }
+type Rating { score: SafeInt! movie: Movie! }
+type User { id: SafeInt! ratings: [Rating!]! }
+type Query { history: [User!]! filtered: [User!]! }
+type Genre { name: String! }
+extend type Movie { genres: [Genre!]! }
+extend type Query { genreHistory: [User!]! }

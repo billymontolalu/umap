@@ -1,0 +1,8 @@
+{
+  "taskId": "T1",
+  "title": "Cross-source nested selection",
+  "summary": "Root User selection with nested profile and sessions projections across SQL, Neo4j, and MongoDB.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "conforms"
+}

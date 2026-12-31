@@ -1,0 +1,18 @@
+{
+  "modelName": "HeroSlide",
+  "action": "findFirst",
+  "args": {
+    "where": {
+      "isActive": true
+    },
+    "orderBy": {
+      "id": "asc"
+    },
+    "select": {
+      "id": true,
+      "title": true,
+      "subtitle": true,
+      "createdAt": true
+    }
+  }
+}

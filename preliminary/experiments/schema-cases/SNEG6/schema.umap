@@ -1,0 +1,19 @@
+datasource doc {
+  provider = "mongodb"
+  url = env("DOC_URL")
+}
+
+type SessionMeta {
+  location SessionLocation?
+}
+
+type SessionLocation {
+  meta SessionMeta?
+}
+
+model Session {
+  id String @id
+  meta SessionMeta?
+
+  @@source(doc, kind: "collection", name: "sessions")
+}

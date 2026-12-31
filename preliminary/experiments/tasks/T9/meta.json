@@ -1,0 +1,8 @@
+{
+  "taskId": "T9",
+  "title": "D5 cross-source social filtering",
+  "summary": "Person filtering through graphProfile.knowsCount and activityBundle.activitySummary.primaryTag with a flat projected payload.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "conforms"
+}

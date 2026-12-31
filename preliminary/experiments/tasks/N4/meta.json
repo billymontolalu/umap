@@ -1,0 +1,8 @@
+{
+  "taskId": "N4",
+  "title": "Negative findUnique multi-field where",
+  "summary": "Invalid findUnique query that supplies multiple root where fields and must be rejected by the planner.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "rejects"
+}

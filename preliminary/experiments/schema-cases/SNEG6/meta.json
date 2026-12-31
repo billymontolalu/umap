@@ -1,0 +1,10 @@
+{
+  "caseId": "SNEG6",
+  "title": "Embedded type cycle unsupported",
+  "summary": "A recursive embedded type cycle should be rejected during validation.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "embedded_type_cycle_unsupported"
+  ]
+}

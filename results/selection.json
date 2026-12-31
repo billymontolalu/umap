@@ -1,0 +1,601 @@
+{
+  "status": "passed",
+  "evidence": "canonical-connector-generated-selection-correspondence",
+  "compiler": "TypeScript 7.0.2",
+  "cases": [
+    {
+      "name": "scalar-false",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "nested-false",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a",
+          "inner": {
+            "count": null
+          },
+          "history": [
+            {
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "label": "a",
+          "inner": {
+            "count": null
+          },
+          "history": [
+            {
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outer-false",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "optional-false",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "include-false",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scalar-true",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "nested-true",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outer-true",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "optional-true",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a",
+          "id": 1
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "include-true",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ],
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ],
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "whole-select-label",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "whole-default",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "whole-include",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ],
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "label": "a",
+          "inner": {
+            "name": "inside",
+            "count": null
+          },
+          "history": [
+            {
+              "name": "past",
+              "count": 3
+            }
+          ],
+          "children": [
+            {
+              "id": 7,
+              "nodeId": 1,
+              "value": "child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "union-id",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1
+        }
+      ],
+      "actual": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "name": "union-label",
+      "passed": true,
+      "expected": [
+        {
+          "label": "a"
+        }
+      ],
+      "actual": [
+        {
+          "label": "a"
+        }
+      ]
+    },
+    {
+      "name": "literal-exact",
+      "passed": true,
+      "expected": [
+        {
+          "id": 1,
+          "children": [
+            {
+              "value": "child"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "children": [
+            {
+              "value": "child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "first-false-1",
+      "passed": true,
+      "expected": {
+        "label": "a"
+      },
+      "actual": {
+        "label": "a"
+      }
+    },
+    {
+      "name": "unique-false-1",
+      "passed": true,
+      "expected": {
+        "label": "a"
+      },
+      "actual": {
+        "label": "a"
+      }
+    },
+    {
+      "name": "first-false-99",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "unique-false-99",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "page-first-false",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "label": "a"
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6Ik5vZGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "label": "a"
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6Ik5vZGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      }
+    },
+    {
+      "name": "page-next-false",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "label": "b"
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "label": "b"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "page-empty-false",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "first-true-1",
+      "passed": true,
+      "expected": {
+        "id": 1,
+        "label": "a"
+      },
+      "actual": {
+        "id": 1,
+        "label": "a"
+      }
+    },
+    {
+      "name": "unique-true-1",
+      "passed": true,
+      "expected": {
+        "id": 1,
+        "label": "a"
+      },
+      "actual": {
+        "id": 1,
+        "label": "a"
+      }
+    },
+    {
+      "name": "first-true-99",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "unique-true-99",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "page-first-true",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": 1,
+            "label": "a"
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6Ik5vZGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      },
+      "actual": {
+        "items": [
+          {
+            "id": 1,
+            "label": "a"
+          }
+        ],
+        "nextCursor": "umapc1.eyJ2IjoxLCJtb2RlbCI6Ik5vZGUiLCJ3aGVyZSI6eyIkdHlwZSI6IlVuZGVmaW5lZCJ9LCJvcmRlckJ5IjpbeyJmaWVsZCI6ImlkIiwiZGlyZWN0aW9uIjoiYXNjIn1dLCJ2YWx1ZXMiOlsxXX0"
+      }
+    },
+    {
+      "name": "page-next-true",
+      "passed": true,
+      "expected": {
+        "items": [
+          {
+            "id": 2,
+            "label": "b"
+          }
+        ],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [
+          {
+            "id": 2,
+            "label": "b"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "name": "page-empty-true",
+      "passed": true,
+      "expected": {
+        "items": [],
+        "nextCursor": null
+      },
+      "actual": {
+        "items": [],
+        "nextCursor": null
+      }
+    }
+  ],
+  "hashes": {
+    "src/generator/client.ts": "916efa1ddeb7df96f5f81a61b718019af4abcfd3e77bb6eb27055cc643a803d7",
+    "src/runtime/executor.ts": "c344a3215d1b09d2dc2ff09be053e40f65ac94881ccda98fa54d02cebc340f23",
+    "src/runtime/result-contract.ts": "524421dc0e8e8d4ab135ea46d3ffae02071b671010f2457631b773b76281d3f9",
+    "scripts/experiments/run-selection-correspondence.ts": "c836c879bd392a14e6126f3e8fbe5748c50d5d11f686ac0c308e8dbc35c6ba22"
+  }
+}

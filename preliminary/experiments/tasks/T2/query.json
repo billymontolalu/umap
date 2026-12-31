@@ -1,0 +1,18 @@
+{
+  "modelName": "User",
+  "action": "findMany",
+  "args": {
+    "where": {
+      "profile": {
+        "bio": "Graph engineer"
+      },
+      "sessions": {
+        "device": "iPhone"
+      }
+    },
+    "select": {
+      "id": true,
+      "email": true
+    }
+  }
+}

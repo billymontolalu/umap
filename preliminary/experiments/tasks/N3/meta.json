@@ -1,0 +1,8 @@
+{
+  "taskId": "N3",
+  "title": "Negative cross-source where shape invalid",
+  "summary": "Invalid query that uses a non-object relation filter on the cross-source profile relation and must be rejected by the planner.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "rejects"
+}

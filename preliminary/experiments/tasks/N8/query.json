@@ -1,0 +1,14 @@
+{
+  "modelName": "Person",
+  "action": "findUnique",
+  "args": {
+    "where": {
+      "id": 1,
+      "firstName": "Ada"
+    },
+    "select": {
+      "id": true,
+      "firstName": true
+    }
+  }
+}

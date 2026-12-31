@@ -1,0 +1,25 @@
+{
+  "modelName": "Person",
+  "action": "findMany",
+  "args": {
+    "orderBy": {
+      "id": "asc"
+    },
+    "select": {
+      "id": true,
+      "firstName": true,
+      "graphProfile": {
+        "select": {
+          "lastActivityAt": true,
+          "recommendations": {
+            "select": {
+              "id": true,
+              "score": true,
+              "reasonTag": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

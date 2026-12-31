@@ -1,0 +1,219 @@
+{
+  "runId": "2026-04-05-pilot-d5-validation",
+  "suite": "validation",
+  "scriptName": "run-validation-suite",
+  "argv": [
+    "--run-id=2026-04-05-pilot-d5-validation",
+    "--seeds=1,7",
+    "--json"
+  ],
+  "cwd": ".",
+  "createdAt": "2026-04-05T08:23:56.039Z",
+  "git": {
+    "commit": "0b942add16720f1c9bd3cc3e063bbd363b8ac861",
+    "branch": "main"
+  },
+  "selection": {
+    "taskIds": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "T1",
+      "T10",
+      "T2",
+      "T5",
+      "T8",
+      "T9",
+      "V1"
+    ],
+    "datasetIds": [
+      "D1",
+      "D3",
+      "D5"
+    ],
+    "schemaIds": [
+      "d5-social",
+      "hospital",
+      "social-app"
+    ],
+    "sampleIds": [
+      "d5_nested_select",
+      "d5_nested_select_seed_1",
+      "d5_nested_select_seed_7",
+      "d5_recommendation_traversal",
+      "d5_recommendation_traversal_seed_1",
+      "d5_recommendation_traversal_seed_7",
+      "d5_relation_filter",
+      "d5_relation_filter_seed_1",
+      "d5_relation_filter_seed_7",
+      "hospital_find_first",
+      "hospital_find_first_seed_1",
+      "hospital_find_first_seed_7",
+      "invalid_cross_source_select_field",
+      "invalid_cross_source_select_field_seed_1",
+      "invalid_cross_source_select_field_seed_7",
+      "invalid_cross_source_where_shape",
+      "invalid_cross_source_where_shape_seed_1",
+      "invalid_cross_source_where_shape_seed_7",
+      "invalid_d5_embedded_select_field",
+      "invalid_d5_embedded_select_field_seed_1",
+      "invalid_d5_embedded_select_field_seed_7",
+      "invalid_d5_find_unique_multi_field",
+      "invalid_d5_find_unique_multi_field_seed_1",
+      "invalid_d5_find_unique_multi_field_seed_7",
+      "invalid_d5_select_include_conflict",
+      "invalid_d5_select_include_conflict_seed_1",
+      "invalid_d5_select_include_conflict_seed_7",
+      "invalid_d5_where_shape",
+      "invalid_d5_where_shape_seed_1",
+      "invalid_d5_where_shape_seed_7",
+      "invalid_find_unique_multi_field",
+      "invalid_find_unique_multi_field_seed_1",
+      "invalid_find_unique_multi_field_seed_7",
+      "invalid_select_include_conflict",
+      "invalid_select_include_conflict_seed_1",
+      "invalid_select_include_conflict_seed_7",
+      "social_embedded_select",
+      "social_embedded_select_seed_1",
+      "social_embedded_select_seed_7",
+      "social_nested_select",
+      "social_nested_select_seed_1",
+      "social_nested_select_seed_7",
+      "social_relation_filter",
+      "social_relation_filter_seed_1",
+      "social_relation_filter_seed_7"
+    ],
+    "seeds": [
+      0,
+      1,
+      7
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "N1",
+      "title": "Negative select/include conflict",
+      "summary": "Invalid query that mixes select and include on the same root model and must be rejected by the planner.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N2",
+      "title": "Negative cross-source select field not found",
+      "summary": "Invalid query that selects an unknown field under the cross-source profile relation and must be rejected by the planner.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N3",
+      "title": "Negative cross-source where shape invalid",
+      "summary": "Invalid query that uses a non-object relation filter on the cross-source profile relation and must be rejected by the planner.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N4",
+      "title": "Negative findUnique multi-field where",
+      "summary": "Invalid findUnique query that supplies multiple root where fields and must be rejected by the planner.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N5",
+      "title": "Negative D5 select/include conflict",
+      "summary": "Invalid D5 query that mixes select and include on Person and must be rejected by the planner.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N6",
+      "title": "Negative D5 embedded select field not found",
+      "summary": "Invalid D5 query that selects an unknown embedded field under activityBundle.recentPosts and must be rejected by the planner.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N7",
+      "title": "Negative D5 cross-source where shape invalid",
+      "summary": "Invalid D5 query that uses a non-object relation filter on graphProfile and must be rejected by the planner.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "N8",
+      "title": "Negative D5 findUnique multi-field where",
+      "summary": "Invalid D5 findUnique query that supplies multiple root where fields and must be rejected by the planner.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "rejects"
+    },
+    {
+      "taskId": "T1",
+      "title": "Cross-source nested selection",
+      "summary": "Root User selection with nested profile and sessions projections across SQL, Neo4j, and MongoDB.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T10",
+      "title": "D5 graph recommendation traversal",
+      "summary": "Person traversal through graphProfile into nested recommendations with a cross-source generated payload shape.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T2",
+      "title": "Cross-source relation filtering",
+      "summary": "User filtering through profile.bio and sessions.device with a flat projected payload.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T5",
+      "title": "Single-source control query",
+      "summary": "HeroSlide findFirst control workload over a single SQL datasource.",
+      "datasetId": "D3",
+      "schemaId": "hospital",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T8",
+      "title": "D5 nested social benchmark selection",
+      "summary": "Person root selection with nested graphProfile and activityBundle projections across SQL, Neo4j, and MongoDB.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T9",
+      "title": "D5 cross-source social filtering",
+      "summary": "Person filtering through graphProfile.knowsCount and activityBundle.activitySummary.primaryTag with a flat projected payload.",
+      "datasetId": "D5",
+      "schemaId": "d5-social",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "V1",
+      "title": "Embedded projection validation",
+      "summary": "Session selection with nested embedded MongoDB fields and list-embedded history projection.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "conforms"
+    }
+  ]
+}

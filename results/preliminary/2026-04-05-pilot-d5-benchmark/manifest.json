@@ -1,0 +1,40 @@
+{
+  "runId": "2026-04-05-pilot-d5-benchmark",
+  "suite": "benchmark",
+  "scriptName": "run-benchmark-suite",
+  "argv": [
+    "--run-id=2026-04-05-pilot-d5-benchmark",
+    "--workloads=W2,W6",
+    "--scenarios=250,1000",
+    "--iterations=2",
+    "--warmup=1",
+    "--json"
+  ],
+  "cwd": ".",
+  "createdAt": "2026-04-05T08:24:19.161Z",
+  "git": {
+    "commit": "0b942add16720f1c9bd3cc3e063bbd363b8ac861",
+    "branch": "main"
+  },
+  "selection": {
+    "taskIds": [],
+    "datasetIds": [
+      "D1",
+      "D5"
+    ],
+    "schemaIds": [
+      "d5-social",
+      "social-app"
+    ],
+    "sampleIds": [
+      "persons_1000__posts_3__profileEvery_2",
+      "persons_250__posts_3__profileEvery_2",
+      "users_1000__sessions_3__profileEvery_2",
+      "users_250__sessions_3__profileEvery_2"
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "tasks": []
+}

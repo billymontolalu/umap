@@ -1,0 +1,16 @@
+{
+  "modelName": "Person",
+  "action": "findMany",
+  "args": {
+    "select": {
+      "id": true,
+      "activityBundle": {
+        "select": {
+          "recentPosts": {
+            "authorBrowser": true
+          }
+        }
+      }
+    }
+  }
+}

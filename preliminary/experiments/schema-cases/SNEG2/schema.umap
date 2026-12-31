@@ -1,0 +1,12 @@
+datasource app {
+  provider = "postgresql"
+  url = env("APP_URL")
+}
+
+model Membership {
+  tenantId Int
+  email String
+
+  @@source(app, kind: "table", name: "memberships", schema: "public")
+  @@id([tenantId, email])
+}

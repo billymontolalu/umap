@@ -1,0 +1,25 @@
+datasource sql {
+  provider = "postgresql"
+  url = env("SQL_URL")
+}
+
+datasource graph {
+  provider = "neo4j"
+  url = env("GRAPH_URL")
+}
+
+model User {
+  id Int @id
+  profile Profile? @relation("UserProfile")
+
+  @@source(sql, kind: "table", name: "users", schema: "public")
+}
+
+model Profile {
+  id String @id
+  userId String
+  user User @relation("UserProfile", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@source(graph, kind: "node", name: "Profile")
+  @@index([userId])
+}

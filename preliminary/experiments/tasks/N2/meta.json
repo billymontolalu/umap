@@ -1,0 +1,8 @@
+{
+  "taskId": "N2",
+  "title": "Negative cross-source select field not found",
+  "summary": "Invalid query that selects an unknown field under the cross-source profile relation and must be rejected by the planner.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "rejects"
+}

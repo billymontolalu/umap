@@ -1,0 +1,11 @@
+{
+  "caseId": "SNEG5",
+  "title": "Cross-source referential actions and type mismatch",
+  "summary": "A cross-source owner relation with referential actions and mismatched key types should be rejected with both diagnostics.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "cross_source_relation_referential_action_unsupported",
+    "cross_source_relation_type_mismatch"
+  ]
+}

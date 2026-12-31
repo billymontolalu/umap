@@ -1,0 +1,24 @@
+datasource sql { provider = "mysql" url = env("UNUSED_SQL") }
+datasource graph { provider = "neo4j" url = env("UNUSED_GRAPH") }
+datasource mongo { provider = "mongodb" url = env("UNUSED_MONGO") }
+model User {
+ id Int @id
+ email String
+ recommendations Recommendation[] @relation("UserRecommendations")
+ @@source(sql, kind: "table", name: "users")
+}
+model Recommendation {
+ pathId String @id
+ userId Int
+ id String
+ title String
+ user User @relation("UserRecommendations", fields: [userId], references: [id])
+ detail Detail? @relation("ItemDetail", fields: [id], references: [id])
+ @@source(graph, kind: "path", name: "WitnessItem", start: "WitnessPerson", via: "FOLLOWS/LIKES", bind: "userId", target: "id")
+}
+model Detail {
+ id String @id @map("_id")
+ text String
+ recommendations Recommendation[] @relation("ItemDetail")
+ @@source(mongo, kind: "collection", name: "witnessDetails")
+}

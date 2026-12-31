@@ -1,0 +1,8 @@
+{
+  "taskId": "N6",
+  "title": "Negative D5 embedded select field not found",
+  "summary": "Invalid D5 query that selects an unknown embedded field under activityBundle.recentPosts and must be rejected by the planner.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "rejects"
+}

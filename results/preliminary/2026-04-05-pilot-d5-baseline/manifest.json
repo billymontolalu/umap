@@ -1,0 +1,72 @@
+{
+  "runId": "2026-04-05-pilot-d5-baseline",
+  "suite": "baseline",
+  "scriptName": "run-baseline-tasks",
+  "argv": [
+    "--run-id=2026-04-05-pilot-d5-baseline",
+    "--json"
+  ],
+  "cwd": ".",
+  "createdAt": "2026-04-05T08:24:19.210Z",
+  "git": {
+    "commit": "0b942add16720f1c9bd3cc3e063bbd363b8ac861",
+    "branch": "main"
+  },
+  "selection": {
+    "taskIds": [
+      "T1",
+      "T2",
+      "T4",
+      "T5"
+    ],
+    "datasetIds": [
+      "D0",
+      "D1",
+      "D3"
+    ],
+    "schemaIds": [],
+    "sampleIds": [
+      "B1_T1",
+      "B1_T2",
+      "B1_T4",
+      "B1_T5"
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "T1",
+      "title": "Cross-source nested selection",
+      "summary": "Root User selection with nested profile and sessions projections across SQL, Neo4j, and MongoDB.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T2",
+      "title": "Cross-source relation filtering",
+      "summary": "User filtering through profile.bio and sessions.device with a flat projected payload.",
+      "datasetId": "D1",
+      "schemaId": "social-app",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T4",
+      "title": "Canonical scalar normalization",
+      "summary": "Decimal normalization across SQL, MongoDB, and Neo4j into one client-visible string representation.",
+      "datasetId": "D0",
+      "schemaId": "scalar-mapping",
+      "expectedOutcome": "conforms"
+    },
+    {
+      "taskId": "T5",
+      "title": "Single-source control query",
+      "summary": "HeroSlide findFirst control workload over a single SQL datasource.",
+      "datasetId": "D3",
+      "schemaId": "hospital",
+      "expectedOutcome": "conforms"
+    }
+  ]
+}

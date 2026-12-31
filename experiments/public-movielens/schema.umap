@@ -1,0 +1,37 @@
+datasource sql { provider = "mysql" url = env("MOVIELENS_SQL") }
+datasource mongo { provider = "mongodb" url = env("MOVIELENS_MONGO") }
+datasource graph { provider = "neo4j" url = env("MOVIELENS_GRAPH") }
+model MlUser {
+ id Int @id
+ ratings MlRating[] @relation("UserRatings")
+ @@source(sql, kind: "table", name: "ml_users")
+}
+model MlRating {
+ id String @id @map("_id")
+ userId Int
+ movieId Int
+ score Int
+ timestamp Int
+ user MlUser @relation("UserRatings", fields: [userId], references: [id])
+ movie MlMovie @relation("MovieRatings", fields: [movieId], references: [id])
+ @@index([userId])
+ @@index([movieId])
+ @@source(mongo, kind: "collection", name: "ml_ratings")
+}
+model MlMovie {
+ id Int @id
+ title String
+ releaseDate String?
+ genres MlMovieGenre[] @relation("MovieGenres")
+ ratings MlRating[] @relation("MovieRatings")
+ @@source(graph, kind: "node", name: "MlMovie")
+}
+
+model MlMovieGenre {
+ pathId String @id
+ movieId Int @map("id")
+ genreId Int @map("id")
+ name String
+ movie MlMovie @relation("MovieGenres", fields: [movieId], references: [id])
+ @@source(graph, kind: "path", name: "MlGenre", start: "MlMovie", via: "HAS_GENRE", bind: "movieId", target: "genreId")
+}

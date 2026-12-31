@@ -1,0 +1,3 @@
+{"suiteId":"scalar-differential-v1","sampleId":"sql_decimal_to_string","providerKind":"sql","scalarType":"Decimal","expectedNormalizedValue":"10.25","actualNormalizedValue":"10.25","pass":true,"durationMs":0.7628750000000082,"failureKind":null}
+{"suiteId":"scalar-differential-v1","sampleId":"mongo_decimal_to_string","providerKind":"mongodb","scalarType":"Decimal","expectedNormalizedValue":"10.25","actualNormalizedValue":"10.25","pass":true,"durationMs":0.8437910000000102,"failureKind":null}
+{"suiteId":"scalar-differential-v1","sampleId":"neo4j_decimal_to_string","providerKind":"neo4j","scalarType":"Decimal","expectedNormalizedValue":"10.25","actualNormalizedValue":"10.25","pass":true,"durationMs":0.5220840000000067,"failureKind":null}

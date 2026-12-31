@@ -1,0 +1,10 @@
+{
+  "caseId": "SNEG3",
+  "title": "SQL scalar list unsupported",
+  "summary": "A SQL model with a scalar list field should be rejected during validation.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "sql_scalar_list_unsupported"
+  ]
+}

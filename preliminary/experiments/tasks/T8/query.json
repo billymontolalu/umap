@@ -1,0 +1,29 @@
+{
+  "modelName": "Person",
+  "action": "findMany",
+  "args": {
+    "orderBy": {
+      "id": "asc"
+    },
+    "select": {
+      "id": true,
+      "firstName": true,
+      "graphProfile": {
+        "select": {
+          "knowsCount": true,
+          "speaks": true
+        }
+      },
+      "activityBundle": {
+        "select": {
+          "topTags": true,
+          "recentPosts": {
+            "postId": true,
+            "contentSnippet": true,
+            "dominantTag": true
+          }
+        }
+      }
+    }
+  }
+}

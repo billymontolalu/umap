@@ -1,0 +1,10 @@
+{
+  "caseId": "SNEG2",
+  "title": "Composite primary key unsupported",
+  "summary": "A model-level @@id composite key should be rejected in V1.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "model_level_id_unsupported"
+  ]
+}

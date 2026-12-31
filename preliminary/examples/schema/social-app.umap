@@ -1,0 +1,68 @@
+generator client {
+  provider     = "umap-client-js"
+  output       = "./generated"
+  runtime      = "bun"
+  moduleFormat = "esm"
+}
+
+datasource appSql {
+  provider = "postgresql"
+  url      = env("APP_SQL_URL")
+}
+
+datasource socialGraph {
+  provider = "neo4j"
+  url      = env("SOCIAL_GRAPH_URL")
+  username = env("SOCIAL_GRAPH_USER")
+  password = env("SOCIAL_GRAPH_PASS")
+}
+
+datasource sessionStore {
+  provider = "mongodb"
+  url      = env("SESSION_STORE_URL")
+  database = "app"
+}
+
+type SessionLocation {
+  city        String?
+  countryCode String? @map("country_code")
+}
+
+type SessionMeta {
+  ipAddress String?         @map("ip_address")
+  platform  String?
+  location  SessionLocation?
+}
+
+model User {
+  id        Int       @id
+  email     String    @unique
+  fullName  String?   @map("full_name")
+  profile   Profile?  @relation("UserProfile")
+  sessions  Session[] @relation("UserSessions")
+
+  @@source(appSql, kind: "table", name: "users", schema: "public")
+}
+
+model Profile {
+  id        String   @id @map("profile_id")
+  userId    Int      @unique
+  bio       String?
+  skills    String[]
+  user      User     @relation("UserProfile", fields: [userId], references: [id])
+
+  @@source(socialGraph, kind: "node", name: "Profile")
+}
+
+model Session {
+  id        String   @id @map("_id")
+  userId    Int
+  device    String
+  meta      SessionMeta?
+  history   SessionMeta[]
+  expiresAt DateTime
+  user      User     @relation("UserSessions", fields: [userId], references: [id])
+
+  @@source(sessionStore, kind: "collection", name: "sessions")
+  @@index([userId])
+}

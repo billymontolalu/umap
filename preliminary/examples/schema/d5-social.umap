@@ -1,0 +1,95 @@
+generator client {
+  provider     = "umap-client-js"
+  output       = "./generated-d5-social"
+  runtime      = "bun"
+  moduleFormat = "esm"
+}
+
+datasource d5SocialSql {
+  provider = "postgresql"
+  url      = env("D5_SOCIAL_SQL_URL")
+}
+
+datasource d5SocialGraph {
+  provider = "neo4j"
+  url      = env("D5_SOCIAL_GRAPH_URL")
+  username = env("D5_SOCIAL_GRAPH_USER")
+  password = env("D5_SOCIAL_GRAPH_PASS")
+}
+
+datasource d5SocialDocs {
+  provider = "mongodb"
+  url      = env("D5_SOCIAL_DOCS_URL")
+  database = "d5_social"
+}
+
+type ActivityPost {
+  postId          String    @map("post_id")
+  forumName       String?   @map("forum_name")
+  contentSnippet  String?   @map("content_snippet")
+  createdAt       DateTime? @map("created_at")
+  dominantTag     String?   @map("dominant_tag")
+}
+
+type ActivitySummary {
+  postCount      Int?       @map("post_count")
+  commentCount   Int?       @map("comment_count")
+  primaryTag     String?    @map("primary_tag")
+  lastActivityAt DateTime?  @map("last_activity_at")
+}
+
+model Person {
+  id             Int                  @id
+  firstName      String               @map("first_name")
+  lastName       String               @map("last_name")
+  gender         String?
+  birthday       DateTime?
+  creationDate   DateTime?            @map("creation_date")
+  locationCityId Int?                 @map("location_city_id")
+  graphProfile   PersonGraphProfile?  @relation("PersonGraphProfile")
+  activityBundle PersonActivityBundle? @relation("PersonActivityBundle")
+
+  @@source(d5SocialSql, kind: "table", name: "persons", schema: "public")
+}
+
+model PersonGraphProfile {
+  id               String                 @id @map("profile_id")
+  personId         Int                    @unique @map("person_id")
+  speaks           String[]
+  emailCount       Int?                   @map("email_count")
+  knowsCount       Int?                   @map("knows_count")
+  interestTagCount Int?                   @map("interest_tag_count")
+  lastActivityAt   DateTime?              @map("last_activity_at")
+  person           Person                 @relation("PersonGraphProfile", fields: [personId], references: [id])
+  recommendations  FriendRecommendation[] @relation("GraphProfileRecommendations")
+
+  @@source(d5SocialGraph, kind: "node", name: "PersonGraphProfile")
+  @@index([personId])
+}
+
+model PersonActivityBundle {
+  id              String           @id @map("_id")
+  personId        Int              @unique @map("person_id")
+  topTags         String[]         @map("top_tags")
+  recentPosts     ActivityPost[]   @map("recent_posts")
+  recentComments  ActivityPost[]   @map("recent_comments")
+  activitySummary ActivitySummary? @map("activity_summary")
+  person          Person           @relation("PersonActivityBundle", fields: [personId], references: [id])
+
+  @@source(d5SocialDocs, kind: "collection", name: "personActivityBundles")
+  @@index([personId])
+}
+
+model FriendRecommendation {
+  id                String              @id @map("recommendation_id")
+  profileId         String              @map("profile_id")
+  candidatePersonId Int?                @map("candidate_person_id")
+  score             Float?
+  reasonTag         String?             @map("reason_tag")
+  createdAt         DateTime?           @map("created_at")
+  profile           PersonGraphProfile  @relation("GraphProfileRecommendations", fields: [profileId], references: [id])
+
+  @@source(d5SocialGraph, kind: "node", name: "FriendRecommendation")
+  @@index([profileId])
+  @@index([candidatePersonId])
+}

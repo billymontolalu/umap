@@ -1,0 +1,10 @@
+{
+  "caseId": "SNEG1",
+  "title": "Source provider kind mismatch",
+  "summary": "A Neo4j datasource is bound to a table source kind and must be rejected at validation.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "source_provider_kind_mismatch"
+  ]
+}

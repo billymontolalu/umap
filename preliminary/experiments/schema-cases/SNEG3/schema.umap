@@ -1,0 +1,11 @@
+datasource app {
+  provider = "postgresql"
+  url = env("APP_URL")
+}
+
+model User {
+  id Int @id
+  tags String[]
+
+  @@source(app, kind: "table", name: "users", schema: "public")
+}

@@ -1,0 +1,138 @@
+{
+  "provenance": "UMap and B1 outcomes from 2026-10-01-preparation-after-replay. B2-G outcomes inferred from the passed assertions against B1 expectations in 2026-10-01-composed-r1 (focused tests).",
+  "cases": [
+    {
+      "id": "valid",
+      "kind": "control",
+      "umap": "equal",
+      "b1": "equal",
+      "b2-graphql": "equal"
+    },
+    {
+      "id": "missing-email",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "null-email",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "numeric-email",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "fractional-root-key",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "unsafe-root-key",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "missing-child-key",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "null-child-key",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "fractional-child-key",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "numeric-profile-bio",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "missing-session-device",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "numeric-session-id",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "duplicate-singular",
+      "kind": "invalid",
+      "umap": "reject",
+      "b1": "reject",
+      "b2-graphql": "reject"
+    },
+    {
+      "id": "unselected-field",
+      "kind": "control",
+      "umap": "equal",
+      "b1": "equal",
+      "b2-graphql": "equal"
+    },
+    {
+      "id": "orphan-child",
+      "kind": "control",
+      "umap": "equal",
+      "b1": "equal",
+      "b2-graphql": "equal"
+    },
+    {
+      "id": "wrong-valid-email",
+      "kind": "semantic",
+      "umap": "wrong",
+      "b1": "wrong",
+      "b2-graphql": "wrong"
+    },
+    {
+      "id": "omitted-matching-session",
+      "kind": "semantic",
+      "umap": "wrong",
+      "b1": "wrong",
+      "b2-graphql": "wrong"
+    },
+    {
+      "id": "misassigned-valid-child-key",
+      "kind": "semantic",
+      "umap": "wrong",
+      "b1": "wrong",
+      "b2-graphql": "wrong"
+    },
+    {
+      "id": "raw-numeric-string-key",
+      "kind": "boundary",
+      "umap": "reject",
+      "b1": "equal",
+      "b2-graphql": "equal"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "taskId": "T8",
+  "title": "D5 nested social benchmark selection",
+  "summary": "Person root selection with nested graphProfile and activityBundle projections across SQL, Neo4j, and MongoDB.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "conforms"
+}

@@ -1,0 +1,14 @@
+{
+  "modelName": "User",
+  "action": "findMany",
+  "args": {
+    "select": {
+      "id": true,
+      "profile": {
+        "select": {
+          "unknownField": true
+        }
+      }
+    }
+  }
+}

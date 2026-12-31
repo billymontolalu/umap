@@ -1,0 +1,2116 @@
+{
+  "status": "passed",
+  "startedAt": "2026-10-03T14:04:33.803Z",
+  "suite": "movielens-comparison-v1",
+  "scope": "Full ingest; five queries x three implementations; 3 warmups and 9 measured rounds per cell; same-host pilot, not general superiority",
+  "warmups": 3,
+  "rounds": 9,
+  "preparation": {
+    "status": "passed",
+    "scope": "Preparation/integrity only; no live DBMS or UMap query executed",
+    "dataset": "MovieLens 100K (1998)",
+    "source": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "preparedAt": "2026-10-03T02:40:12.717591+00:00",
+    "archiveSha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "scriptSha256": "8df88961bea95bd8ee475d4ddd61b44f2eefdbf61fa8e6fe807405990e4ac2ce",
+    "sourceHashes": {
+      "README": "4883b8cf340ed0059971b33f56ad3adc88a40792108ebca3d24aafc4c82e8b52",
+      "u.user": "f120e114da2e8cf314fd28f99417c94ae9ddf1cb6db8ce0e4b5995d40e90e62c",
+      "u.item": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701",
+      "u.genre": "9757e0d3e6b298159a80dd48eaf938114690e911e39af97a76949ef1663610bb",
+      "u.data": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490"
+    },
+    "outputHashes": {
+      "users.jsonl": "1856783adafbb3a8a954ab1dc39038af8ec70374c6c5449ef6a87536f50bbb41",
+      "movies.jsonl": "c9969e4618ed8579676e06b9bede0482f784daa5f0540f33ed69b7f95aa2989f",
+      "ratings.jsonl": "9e1c02373d35d0aab21adca0ef7fdc459e8b4c7bf8e01074f005377cce0f5411",
+      "genres.jsonl": "6d6e1726022d7104eed586938505b3efa82940ae2bbb396453537ab222e29fed",
+      "movie-genres.jsonl": "86d9be3f5cb18e399e28b93fcd0549ac64c418356fb3cf5160e94cdce937f468"
+    },
+    "counts": {
+      "users": 943,
+      "movies": 1682,
+      "ratings": 100000,
+      "genres": 19,
+      "movieGenreEdges": 2893
+    },
+    "integrity": {
+      "uniqueBusinessKeys": true,
+      "ratingReferencesValid": true,
+      "genreReferencesValid": true,
+      "uniqueGenreEdges": true,
+      "ratingDomain1to5": true
+    },
+    "distribution": {
+      "ratingsPerUserMin": 20,
+      "ratingsPerUserMax": 737,
+      "missingReleaseDates": 1
+    },
+    "transformations": [
+      "Retain user IDs only; exclude demographics",
+      "Rating ID = userId:movieId after uniqueness check",
+      "Empty release date -> null; nonempty date retained as source string",
+      "Genre flags -> HAS_GENRE edges; unknown retained as source category"
+    ],
+    "redistribution": "Local research preparation only. Do not include source/transformed records in public bundle without separate permission; see original README."
+  },
+  "cases": [
+    {
+      "name": "history-page-0",
+      "passed": true,
+      "parameters": {
+        "name": "history-page-0",
+        "skip": 0,
+        "take": 10,
+        "title": true
+      },
+      "query": {
+        "skip": 0,
+        "take": 10,
+        "orderBy": {
+          "id": "asc"
+        },
+        "select": {
+          "id": true,
+          "ratings": {
+            "orderBy": {
+              "movieId": "asc"
+            },
+            "select": {
+              "score": true,
+              "movie": {
+                "select": {
+                  "title": true,
+                  "releaseDate": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultRows": 10,
+      "expectedHash": "d1ec81706501a07935d63553b6be47649afd6189a40df83c42beabfee90d77aa",
+      "actualHash": "d1ec81706501a07935d63553b6be47649afd6189a40df83c42beabfee90d77aa",
+      "fetches": [
+        {
+          "kind": "fetch",
+          "stepId": "root_fetch_1",
+          "path": [
+            "MlUser"
+          ],
+          "modelName": "MlUser",
+          "source": {
+            "datasourceName": "sql",
+            "provider": "mysql",
+            "providerKind": "sql",
+            "kind": "table",
+            "name": "ml_users"
+          },
+          "fetchKind": "root",
+          "action": "findMany",
+          "projection": [
+            "id"
+          ],
+          "orderBy": {
+            "id": "asc"
+          },
+          "take": 10,
+          "skip": 0,
+          "suppressedPagination": false,
+          "executed": true,
+          "rowCount": 10
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_2",
+          "path": [
+            "MlUser",
+            "ratings"
+          ],
+          "modelName": "MlRating",
+          "source": {
+            "datasourceName": "mongo",
+            "provider": "mongodb",
+            "providerKind": "mongodb",
+            "kind": "collection",
+            "name": "ml_ratings"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlUser",
+          "relationFieldName": "ratings",
+          "projection": [
+            "userId",
+            "movieId",
+            "score"
+          ],
+          "orderBy": {
+            "movieId": "asc"
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 10,
+          "executed": true,
+          "rowCount": 1466,
+          "join": {
+            "field": "userId",
+            "operator": "in",
+            "valueCount": 10
+          }
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_3",
+          "path": [
+            "MlUser",
+            "ratings",
+            "movie"
+          ],
+          "modelName": "MlMovie",
+          "source": {
+            "datasourceName": "graph",
+            "provider": "neo4j",
+            "providerKind": "neo4j",
+            "kind": "node",
+            "name": "MlMovie"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlRating",
+          "relationFieldName": "movie",
+          "projection": [
+            "id",
+            "title",
+            "releaseDate"
+          ],
+          "suppressedPagination": false,
+          "parentRowCount": 1466,
+          "executed": true,
+          "rowCount": 712,
+          "join": {
+            "field": "id",
+            "operator": "in",
+            "valueCount": 712
+          }
+        }
+      ],
+      "baselineFetches": {
+        "b1-checked": [
+          {
+            "source": "mysql",
+            "rows": 10
+          },
+          {
+            "source": "mongodb",
+            "rows": 1466
+          },
+          {
+            "source": "neo4j",
+            "rows": 712
+          }
+        ],
+        "b2-graphql": [
+          {
+            "source": "mysql",
+            "rows": 10
+          },
+          {
+            "source": "mongodb",
+            "rows": 1466
+          },
+          {
+            "source": "neo4j",
+            "rows": 712
+          }
+        ]
+      },
+      "variants": [
+        "umap",
+        "b1-checked",
+        "b2-graphql"
+      ]
+    },
+    {
+      "name": "history-page-20",
+      "passed": true,
+      "parameters": {
+        "name": "history-page-20",
+        "skip": 20,
+        "take": 10,
+        "title": true
+      },
+      "query": {
+        "skip": 20,
+        "take": 10,
+        "orderBy": {
+          "id": "asc"
+        },
+        "select": {
+          "id": true,
+          "ratings": {
+            "orderBy": {
+              "movieId": "asc"
+            },
+            "select": {
+              "score": true,
+              "movie": {
+                "select": {
+                  "title": true,
+                  "releaseDate": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultRows": 10,
+      "expectedHash": "7dfcec64ff2d2c9f7bf874ace8cc5f51618f88b9951cf411b65673a7f56514e3",
+      "actualHash": "7dfcec64ff2d2c9f7bf874ace8cc5f51618f88b9951cf411b65673a7f56514e3",
+      "fetches": [
+        {
+          "kind": "fetch",
+          "stepId": "root_fetch_1",
+          "path": [
+            "MlUser"
+          ],
+          "modelName": "MlUser",
+          "source": {
+            "datasourceName": "sql",
+            "provider": "mysql",
+            "providerKind": "sql",
+            "kind": "table",
+            "name": "ml_users"
+          },
+          "fetchKind": "root",
+          "action": "findMany",
+          "projection": [
+            "id"
+          ],
+          "orderBy": {
+            "id": "asc"
+          },
+          "take": 10,
+          "skip": 20,
+          "suppressedPagination": false,
+          "executed": true,
+          "rowCount": 10
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_2",
+          "path": [
+            "MlUser",
+            "ratings"
+          ],
+          "modelName": "MlRating",
+          "source": {
+            "datasourceName": "mongo",
+            "provider": "mongodb",
+            "providerKind": "mongodb",
+            "kind": "collection",
+            "name": "ml_ratings"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlUser",
+          "relationFieldName": "ratings",
+          "projection": [
+            "userId",
+            "movieId",
+            "score"
+          ],
+          "orderBy": {
+            "movieId": "asc"
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 10,
+          "executed": true,
+          "rowCount": 892,
+          "join": {
+            "field": "userId",
+            "operator": "in",
+            "valueCount": 10
+          }
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_3",
+          "path": [
+            "MlUser",
+            "ratings",
+            "movie"
+          ],
+          "modelName": "MlMovie",
+          "source": {
+            "datasourceName": "graph",
+            "provider": "neo4j",
+            "providerKind": "neo4j",
+            "kind": "node",
+            "name": "MlMovie"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlRating",
+          "relationFieldName": "movie",
+          "projection": [
+            "id",
+            "title",
+            "releaseDate"
+          ],
+          "suppressedPagination": false,
+          "parentRowCount": 892,
+          "executed": true,
+          "rowCount": 505,
+          "join": {
+            "field": "id",
+            "operator": "in",
+            "valueCount": 505
+          }
+        }
+      ],
+      "baselineFetches": {
+        "b1-checked": [
+          {
+            "source": "mysql",
+            "rows": 10
+          },
+          {
+            "source": "mongodb",
+            "rows": 892
+          },
+          {
+            "source": "neo4j",
+            "rows": 505
+          }
+        ],
+        "b2-graphql": [
+          {
+            "source": "mysql",
+            "rows": 10
+          },
+          {
+            "source": "mongodb",
+            "rows": 892
+          },
+          {
+            "source": "neo4j",
+            "rows": 505
+          }
+        ]
+      },
+      "variants": [
+        "umap",
+        "b1-checked",
+        "b2-graphql"
+      ]
+    },
+    {
+      "name": "null-presence-false",
+      "passed": true,
+      "parameters": {
+        "name": "null-presence-false",
+        "userId": 1,
+        "title": false
+      },
+      "query": {
+        "where": {
+          "id": 1
+        },
+        "orderBy": {
+          "id": "asc"
+        },
+        "select": {
+          "id": true,
+          "ratings": {
+            "orderBy": {
+              "movieId": "asc"
+            },
+            "select": {
+              "score": true,
+              "movie": {
+                "select": {
+                  "title": false,
+                  "releaseDate": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultRows": 1,
+      "expectedHash": "040b20def7ea56fb585d96c1139cedfbfadc855528fcc670b22401eb23053898",
+      "actualHash": "040b20def7ea56fb585d96c1139cedfbfadc855528fcc670b22401eb23053898",
+      "fetches": [
+        {
+          "kind": "fetch",
+          "stepId": "root_fetch_1",
+          "path": [
+            "MlUser"
+          ],
+          "modelName": "MlUser",
+          "source": {
+            "datasourceName": "sql",
+            "provider": "mysql",
+            "providerKind": "sql",
+            "kind": "table",
+            "name": "ml_users"
+          },
+          "fetchKind": "root",
+          "action": "findMany",
+          "projection": [
+            "id"
+          ],
+          "where": {
+            "id": 1
+          },
+          "orderBy": {
+            "id": "asc"
+          },
+          "suppressedPagination": false,
+          "executed": true,
+          "rowCount": 1
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_2",
+          "path": [
+            "MlUser",
+            "ratings"
+          ],
+          "modelName": "MlRating",
+          "source": {
+            "datasourceName": "mongo",
+            "provider": "mongodb",
+            "providerKind": "mongodb",
+            "kind": "collection",
+            "name": "ml_ratings"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlUser",
+          "relationFieldName": "ratings",
+          "projection": [
+            "userId",
+            "movieId",
+            "score"
+          ],
+          "orderBy": {
+            "movieId": "asc"
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 1,
+          "executed": true,
+          "rowCount": 272,
+          "join": {
+            "field": "userId",
+            "operator": "in",
+            "valueCount": 1
+          }
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_3",
+          "path": [
+            "MlUser",
+            "ratings",
+            "movie"
+          ],
+          "modelName": "MlMovie",
+          "source": {
+            "datasourceName": "graph",
+            "provider": "neo4j",
+            "providerKind": "neo4j",
+            "kind": "node",
+            "name": "MlMovie"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlRating",
+          "relationFieldName": "movie",
+          "projection": [
+            "id",
+            "releaseDate"
+          ],
+          "suppressedPagination": false,
+          "parentRowCount": 272,
+          "executed": true,
+          "rowCount": 272,
+          "join": {
+            "field": "id",
+            "operator": "in",
+            "valueCount": 272
+          }
+        }
+      ],
+      "baselineFetches": {
+        "b1-checked": [
+          {
+            "source": "mysql",
+            "rows": 1
+          },
+          {
+            "source": "mongodb",
+            "rows": 272
+          },
+          {
+            "source": "neo4j",
+            "rows": 272
+          }
+        ],
+        "b2-graphql": [
+          {
+            "source": "mysql",
+            "rows": 1
+          },
+          {
+            "source": "mongodb",
+            "rows": 272
+          },
+          {
+            "source": "neo4j",
+            "rows": 272
+          }
+        ]
+      },
+      "variants": [
+        "umap",
+        "b1-checked",
+        "b2-graphql"
+      ]
+    },
+    {
+      "name": "null-presence-true",
+      "passed": true,
+      "parameters": {
+        "name": "null-presence-true",
+        "userId": 1,
+        "title": true
+      },
+      "query": {
+        "where": {
+          "id": 1
+        },
+        "orderBy": {
+          "id": "asc"
+        },
+        "select": {
+          "id": true,
+          "ratings": {
+            "orderBy": {
+              "movieId": "asc"
+            },
+            "select": {
+              "score": true,
+              "movie": {
+                "select": {
+                  "title": true,
+                  "releaseDate": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultRows": 1,
+      "expectedHash": "7aa41bb5e4d2cb8233a4698f889b54ce59775ccb64856f254b2f2d9811e5bf46",
+      "actualHash": "7aa41bb5e4d2cb8233a4698f889b54ce59775ccb64856f254b2f2d9811e5bf46",
+      "fetches": [
+        {
+          "kind": "fetch",
+          "stepId": "root_fetch_1",
+          "path": [
+            "MlUser"
+          ],
+          "modelName": "MlUser",
+          "source": {
+            "datasourceName": "sql",
+            "provider": "mysql",
+            "providerKind": "sql",
+            "kind": "table",
+            "name": "ml_users"
+          },
+          "fetchKind": "root",
+          "action": "findMany",
+          "projection": [
+            "id"
+          ],
+          "where": {
+            "id": 1
+          },
+          "orderBy": {
+            "id": "asc"
+          },
+          "suppressedPagination": false,
+          "executed": true,
+          "rowCount": 1
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_2",
+          "path": [
+            "MlUser",
+            "ratings"
+          ],
+          "modelName": "MlRating",
+          "source": {
+            "datasourceName": "mongo",
+            "provider": "mongodb",
+            "providerKind": "mongodb",
+            "kind": "collection",
+            "name": "ml_ratings"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlUser",
+          "relationFieldName": "ratings",
+          "projection": [
+            "userId",
+            "movieId",
+            "score"
+          ],
+          "orderBy": {
+            "movieId": "asc"
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 1,
+          "executed": true,
+          "rowCount": 272,
+          "join": {
+            "field": "userId",
+            "operator": "in",
+            "valueCount": 1
+          }
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_3",
+          "path": [
+            "MlUser",
+            "ratings",
+            "movie"
+          ],
+          "modelName": "MlMovie",
+          "source": {
+            "datasourceName": "graph",
+            "provider": "neo4j",
+            "providerKind": "neo4j",
+            "kind": "node",
+            "name": "MlMovie"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlRating",
+          "relationFieldName": "movie",
+          "projection": [
+            "id",
+            "title",
+            "releaseDate"
+          ],
+          "suppressedPagination": false,
+          "parentRowCount": 272,
+          "executed": true,
+          "rowCount": 272,
+          "join": {
+            "field": "id",
+            "operator": "in",
+            "valueCount": 272
+          }
+        }
+      ],
+      "baselineFetches": {
+        "b1-checked": [
+          {
+            "source": "mysql",
+            "rows": 1
+          },
+          {
+            "source": "mongodb",
+            "rows": 272
+          },
+          {
+            "source": "neo4j",
+            "rows": 272
+          }
+        ],
+        "b2-graphql": [
+          {
+            "source": "mysql",
+            "rows": 1
+          },
+          {
+            "source": "mongodb",
+            "rows": 272
+          },
+          {
+            "source": "neo4j",
+            "rows": 272
+          }
+        ]
+      },
+      "variants": [
+        "umap",
+        "b1-checked",
+        "b2-graphql"
+      ]
+    },
+    {
+      "name": "relation-filtered-page",
+      "passed": true,
+      "parameters": {
+        "name": "relation-filtered-page",
+        "titleFilter": "Toy Story (1995)",
+        "scoreFilter": 5,
+        "skip": 1,
+        "take": 10
+      },
+      "query": {
+        "where": {
+          "ratings": {
+            "score": 5,
+            "movie": {
+              "title": "Toy Story (1995)"
+            }
+          }
+        },
+        "orderBy": {
+          "id": "asc"
+        },
+        "skip": 1,
+        "take": 10,
+        "select": {
+          "id": true
+        }
+      },
+      "resultRows": 10,
+      "expectedHash": "56fdd15b52b00bac8ed1ff8d3ff8fcb918599868988b66315b0ab34e14370c56",
+      "actualHash": "56fdd15b52b00bac8ed1ff8d3ff8fcb918599868988b66315b0ab34e14370c56",
+      "fetches": [
+        {
+          "kind": "fetch",
+          "stepId": "root_fetch_1",
+          "path": [
+            "MlUser"
+          ],
+          "modelName": "MlUser",
+          "source": {
+            "datasourceName": "sql",
+            "provider": "mysql",
+            "providerKind": "sql",
+            "kind": "table",
+            "name": "ml_users"
+          },
+          "fetchKind": "root",
+          "action": "findMany",
+          "projection": [
+            "id"
+          ],
+          "orderBy": {
+            "id": "asc"
+          },
+          "take": 10,
+          "skip": 1,
+          "suppressedPagination": true,
+          "executed": true,
+          "rowCount": 943
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_2",
+          "path": [
+            "MlUser",
+            "ratings"
+          ],
+          "modelName": "MlRating",
+          "source": {
+            "datasourceName": "mongo",
+            "provider": "mongodb",
+            "providerKind": "mongodb",
+            "kind": "collection",
+            "name": "ml_ratings"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlUser",
+          "relationFieldName": "ratings",
+          "projection": [
+            "id",
+            "userId",
+            "movieId",
+            "score",
+            "timestamp"
+          ],
+          "where": {
+            "score": 5
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 943,
+          "executed": true,
+          "rowCount": 21201,
+          "join": {
+            "field": "userId",
+            "operator": "in",
+            "valueCount": 943
+          }
+        },
+        {
+          "kind": "fetch",
+          "stepId": "relation_fetch_3",
+          "path": [
+            "MlUser",
+            "ratings",
+            "movie"
+          ],
+          "modelName": "MlMovie",
+          "source": {
+            "datasourceName": "graph",
+            "provider": "neo4j",
+            "providerKind": "neo4j",
+            "kind": "node",
+            "name": "MlMovie"
+          },
+          "fetchKind": "relation",
+          "parentModelName": "MlRating",
+          "relationFieldName": "movie",
+          "projection": [
+            "id",
+            "title",
+            "releaseDate"
+          ],
+          "where": {
+            "title": "Toy Story (1995)"
+          },
+          "suppressedPagination": false,
+          "parentRowCount": 21201,
+          "executed": true,
+          "rowCount": 1,
+          "join": {
+            "field": "id",
+            "operator": "in",
+            "valueCount": 1172
+          }
+        }
+      ],
+      "baselineFetches": {
+        "b1-checked": [
+          {
+            "source": "mysql",
+            "rows": 943
+          },
+          {
+            "source": "mongodb",
+            "rows": 21201
+          },
+          {
+            "source": "neo4j",
+            "rows": 1
+          }
+        ],
+        "b2-graphql": [
+          {
+            "source": "mysql",
+            "rows": 943
+          },
+          {
+            "source": "mongodb",
+            "rows": 21201
+          },
+          {
+            "source": "neo4j",
+            "rows": 1
+          }
+        ]
+      },
+      "variants": [
+        "umap",
+        "b1-checked",
+        "b2-graphql"
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "scripts/experiments/run-public-movielens.ts": "fc5aff14d351549de15f5f8bfb403cb673525b4543d1130420a5a3fbcfc0b6cb",
+    "experiments/public-movielens/oracle.py": "930139686fd01f5e1809430cecefda78000e6c257c12f29bdd28c1f66de646b4",
+    "experiments/public-movielens/schema.umap": "5987386338fdda4eae00146f189f3f57a9f818e8b9aacc83dc313ad82aad950f",
+    "experiments/comparison/environment.ts": "81cd0e70d3d3e479f4f50745346e2f227ccb4d318c96740fb5256ca174ea924e",
+    "tests/real-db-testkit.ts": "b77105539e5c22a169c24ce1758150cd4777606cb2837d62b36cce280ddcaa01",
+    "package.json": "3378ce5481c23967327eb361598db9a259eaf3b993b77649124d160754bdbe1a",
+    "bun.lock": "3d881e2895ac0a7cbab2088df98ad2a2f4914c95d3a55229a93474d6336a6602",
+    "experiments/public-movielens/native-baseline.ts": "9e689a59525f01bf4a0717c785b4f8630bc6c2b37586ca5f250a5d20ef202964",
+    "experiments/public-movielens/generated-witness.ts": "b2be1a5f46bcb15e0e530feaf754a114654af793a59a313e0bd3158a4236e3eb",
+    "experiments/public-movielens/graph-live.ts": "473d625e522cf2fa5ca0db8d1c7bec3ecb6efe697560706b2ff5a1aadb7046e9",
+    "experiments/public-movielens/graph-native.ts": "8798ccdb35aae80ea8f52f14a0c2d2339c8c8af9aec38eceabd4d8280325ac16",
+    "experiments/composed/package.json": "dc3ec216a8bfb16ab38cdc1a4c1b734df86516c49501391baba3a375f610c34b",
+    "experiments/composed/bun.lock": "1c586b6a706287d67d74c14105c56ca8aa210e7acaf58a043c0d34e16405d09b",
+    "experiments/composed/movielens/schema.graphql": "9aee2d5abf2f2d49184b786546d69cd58271c49028f6a9c2cb8289864143886b",
+    "experiments/composed/movielens/graph.ts": "da14af31b320fdec7d71091b14cc64582564bdf04d892da718c41fab990befbe",
+    "experiments/composed/movielens/operations.graphql": "eb8b29f3c9767cb89ca78edfb40fc3696db8145b0405416c2ec7a10c431210ae",
+    "experiments/composed/movielens/generate.ts": "5a0ef7551c666e85b1d4e6ce1bb99a755ee11064e0a4729c8a22c49c1b2e5c4d",
+    "experiments/composed/movielens/baseline.ts": "922de844e863c65c42c09d0f290c85c42c81ac919108be48a5340c114191afb9",
+    "experiments/composed/movielens/generated.ts": "a9c4a6113c92e4f4784058a767543ae33cbe448e1e08d4910cac31a55dc0792d",
+    "src/error-format.ts": "a5d2c407fb25ea1bc19bbb9ccfa69d1ee2ff1aac2f71a15da7b3a2073154eeb0",
+    "src/index.ts": "28a161e88035cb0b860f788d0273777a8305b6d70afd572fd0ca4149755aba1e",
+    "src/query-inspect.ts": "4a1676ff3fb64a17f371142960e395463388026dd952151937c9f17e41332e73",
+    "src/planner/write-plan.ts": "18fe5411bcde7f29bd5d1ab543eaf77f72dd5c29467a12ab139391ad2610f8be",
+    "src/planner/query-plan.ts": "bbbbd0935187b1578ae5de4f5295f578b68414eae7f52c1ee08a91367b2e7714",
+    "src/experiments/reference-shape.ts": "53cc78710b1fa06c2761f761dc1c785a728f469a2c6c8dbc64511bf7f6367969",
+    "src/experiments/type-witness.ts": "f1764cea4eb7218208da2b24d680c3abaa56cf083b6123c846971e7ffe9d06f1",
+    "src/runtime/executor.ts": "c344a3215d1b09d2dc2ff09be053e40f65ac94881ccda98fa54d02cebc340f23",
+    "src/runtime/neo4j-connector.ts": "c6a68183762745167c1b534cf98baf95f6ed1a80178b8bc045d2ba0912824e1e",
+    "src/runtime/mongodb-connector.ts": "e452da38546a6d2479e14d338f7e795fb0f89feccfce0b0236dd3af6a1e1f5e5",
+    "src/runtime/connector.ts": "6abc47d19fcedf7d9a4b24f8fb2471a16032ba340d5b780a7b3aaa02f528b0ab",
+    "src/runtime/join-key-contract.ts": "cd66c0756652c2f3fd8797a63e4ee356dfa716957abfe58ba9947a3a8803977c",
+    "src/runtime/scalar-normalization.ts": "88bdbef30649040d1a67025fb94152993bf5ff71e1a027ed70fcb8c5c044482a",
+    "src/runtime/sql-connector.ts": "1930dfa8f4e7c4e62c9fa363c1d81b7114eff186593c618dc338dbe4d3bbc836",
+    "src/runtime/result-contract.ts": "524421dc0e8e8d4ab135ea46d3ffae02071b671010f2457631b773b76281d3f9",
+    "src/runtime/bootstrap.ts": "407679eb048498e7eea2671319615610ef528e4769a8c3e0b679ece56ccdc24d",
+    "src/runtime/memory-connector.ts": "c93791703437da3746c8b74251cbd1bb5af02600d4e3836fa0832de987f4234f",
+    "src/cli/benchmark-cross-source.ts": "13b5ff3ed876ba173c33a5fbdec9acfa36649de8b88061995ae33b736de909fa",
+    "src/cli/print-plan.ts": "4543d70995a994aaf67c76005fe765fdd1917ddb0cbf661197980eb7bb082389",
+    "src/cli/benchmark-d5-social.ts": "eb2469b5f02837e68b1e4786e7a91277809062b4b7de142a123bd9c39ecb1d78",
+    "src/cli/run-query.ts": "85c2198abf78932ceeb87b6a351ac0a0f1ed125a6289afff73a9e6bc89be7e32",
+    "src/cli/validate-schema.ts": "15eaa915419cfcef6d36a652ed4a2d2eded78c3439721926464fc1618c8cd15f",
+    "src/cli/print-graph.ts": "a70e8dcade260a0252865d722c10b7fe3cbd68126e4b861b230e499ee91df7c7",
+    "src/cli/print-ast.ts": "079045cc859b3c033b2f5fd9263f1b1c3adfef8a02980dd721bcc7e2e6b9e6b5",
+    "src/cli/generate-client.ts": "9d29e63e0bfa7e74b3715ac2b5ed410b2fd9bf101917769f26d61732679f8f46",
+    "src/generator/client.ts": "916efa1ddeb7df96f5f81a61b718019af4abcfd3e77bb6eb27055cc643a803d7",
+    "src/schema/lexer.ts": "eee2eea03bba477d329089366a82cb95e823a9a9ab39f464f601aec649436cd7",
+    "src/schema/ast.ts": "0a14941d120a9c387685ab18c2d73550c44544eb7af2738ab074845c0723f926",
+    "src/schema/contract-identity.ts": "87d7771d5715a9455eef6881de80c589c86113b9341503e01d07f2bebcc223f7",
+    "src/schema/validate.ts": "16734d61c1df5030c4d7263f3428ff4f584bb4abd1ab9ed82722777aadf15701",
+    "src/schema/parser.ts": "c4ee32d84307911d41f8a0d449d6beb4ebc7024de81876294a2fa5926b1ee25d",
+    "src/schema/normalize.ts": "16543bba7d73845195471a5ac2154af64a5c39c681a289e0dee39859e2495a0b"
+  },
+  "environment": {
+    "images": {
+      "mysql": "mysql@sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af",
+      "mongodb": "mongo@sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca",
+      "neo4j": "neo4j@sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93"
+    },
+    "bun": "1.4.2",
+    "architecture": "arm64",
+    "containers": [
+      {
+        "name": "umap-compare-mysql-4664-e8b13607",
+        "imageId": "sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af"
+      },
+      {
+        "name": "umap-compare-mongo-4664-8166e275",
+        "imageId": "sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca"
+      },
+      {
+        "name": "umap-compare-neo4j-4664-8f9d958e",
+        "imageId": "sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93"
+      }
+    ],
+    "imageDigests": {
+      "mysql": "[\"mysql@sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af\"]",
+      "mongodb": "[\"mongo@sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca\"]",
+      "neo4j": "[\"neo4j@sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93\"]"
+    },
+    "versions": {
+      "mysql": "8.4.10",
+      "mongodb": "7.0.43",
+      "neo4j": "5.26.31"
+    }
+  },
+  "ingest": {
+    "status": "passed",
+    "counts": {
+      "users": 943,
+      "movies": 1682,
+      "ratings": 100000,
+      "genres": 19,
+      "movieGenreEdges": 2893
+    },
+    "fullNativeRoundtrip": true
+  },
+  "generatedWitness": {
+    "compiler": "TypeScript 7.0.2",
+    "typecheck": "passed",
+    "exactTypeAssertions": 2,
+    "negativeTypeAssertions": 5,
+    "cases": [
+      {
+        "name": "generated-title-false",
+        "passed": true,
+        "resultRows": 1,
+        "oracleHash": "040b20def7ea56fb585d96c1139cedfbfadc855528fcc670b22401eb23053898"
+      },
+      {
+        "name": "generated-title-true",
+        "passed": true,
+        "resultRows": 1,
+        "oracleHash": "7aa41bb5e4d2cb8233a4698f889b54ce59775ccb64856f254b2f2d9811e5bf46"
+      },
+      {
+        "name": "generated-filtered-page",
+        "passed": true,
+        "resultRows": 10,
+        "oracleHash": "56fdd15b52b00bac8ed1ff8d3ff8fcb918599868988b66315b0ab34e14370c56"
+      }
+    ],
+    "witnessSha256": "e92370a17e4dec950479860ecfdc811a2676d579273abc235daf67b32d164bc3",
+    "scope": "Three compiled/live witnesses; bounded evidence, not universal correspondence"
+  },
+  "mode": "comparison-with-generated-witness",
+  "samples": [
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 0,
+      "position": 0,
+      "ms": 15.096416999998837
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 0,
+      "position": 1,
+      "ms": 12.465666999998575
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 0,
+      "position": 2,
+      "ms": 14.331124999998792
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 1,
+      "position": 0,
+      "ms": 13.912874999999985
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 1,
+      "position": 1,
+      "ms": 11.586166999999477
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 1,
+      "position": 2,
+      "ms": 13.895500000000538
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 2,
+      "position": 0,
+      "ms": 11.790124999999534
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 2,
+      "position": 1,
+      "ms": 18.335291999999754
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 2,
+      "position": 2,
+      "ms": 12.257957999998325
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 3,
+      "position": 0,
+      "ms": 15.008208000001105
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 3,
+      "position": 1,
+      "ms": 11.90112500000032
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 3,
+      "position": 2,
+      "ms": 15.972999999999956
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 4,
+      "position": 0,
+      "ms": 11.049291999999696
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 4,
+      "position": 1,
+      "ms": 11.530624999999418
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 4,
+      "position": 2,
+      "ms": 11.87816600000042
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 5,
+      "position": 0,
+      "ms": 10.824291999999332
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 5,
+      "position": 1,
+      "ms": 13.785249999998996
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 5,
+      "position": 2,
+      "ms": 9.422458999999435
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 6,
+      "position": 0,
+      "ms": 10.81945799999994
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 6,
+      "position": 1,
+      "ms": 10.286665999999968
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 6,
+      "position": 2,
+      "ms": 10.974208999999973
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 7,
+      "position": 0,
+      "ms": 13.871084000000337
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 7,
+      "position": 1,
+      "ms": 11.610083999999915
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 7,
+      "position": 2,
+      "ms": 12.850416999999652
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "round": 8,
+      "position": 0,
+      "ms": 10.522166000000652
+    },
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "round": 8,
+      "position": 1,
+      "ms": 11.01379199999974
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "round": 8,
+      "position": 2,
+      "ms": 9.451875000000655
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 0,
+      "position": 0,
+      "ms": 9.347458000000188
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 0,
+      "position": 1,
+      "ms": 7.7997919999997976
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 0,
+      "position": 2,
+      "ms": 10.050834000001487
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 1,
+      "position": 0,
+      "ms": 8.986708000000363
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 1,
+      "position": 1,
+      "ms": 9.180833999998868
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 1,
+      "position": 2,
+      "ms": 9.537458000000697
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 2,
+      "position": 0,
+      "ms": 10.159707999999227
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 2,
+      "position": 1,
+      "ms": 9.47674999999981
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 2,
+      "position": 2,
+      "ms": 6.872750000000451
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 3,
+      "position": 0,
+      "ms": 7.989041000000725
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 3,
+      "position": 1,
+      "ms": 6.844042000000627
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 3,
+      "position": 2,
+      "ms": 7.308332999999038
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 4,
+      "position": 0,
+      "ms": 6.831000000000131
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 4,
+      "position": 1,
+      "ms": 9.048375000000306
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 4,
+      "position": 2,
+      "ms": 8.297458000000915
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 5,
+      "position": 0,
+      "ms": 7.310040999998819
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 5,
+      "position": 1,
+      "ms": 7.6784999999999854
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 5,
+      "position": 2,
+      "ms": 6.6223749999990105
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 6,
+      "position": 0,
+      "ms": 8.042082999998456
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 6,
+      "position": 1,
+      "ms": 7.887166000000434
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 6,
+      "position": 2,
+      "ms": 8.446792000000642
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 7,
+      "position": 0,
+      "ms": 7.3084170000001905
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 7,
+      "position": 1,
+      "ms": 7.961999999999534
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 7,
+      "position": 2,
+      "ms": 7.99829200000022
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "round": 8,
+      "position": 0,
+      "ms": 6.936916000000565
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "round": 8,
+      "position": 1,
+      "ms": 9.952583000000232
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "round": 8,
+      "position": 2,
+      "ms": 6.538416000001234
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 0,
+      "position": 0,
+      "ms": 5.56183400000009
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 0,
+      "position": 1,
+      "ms": 4.299667000001136
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 0,
+      "position": 2,
+      "ms": 4.667333999999755
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 1,
+      "position": 0,
+      "ms": 4.659958000000188
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 1,
+      "position": 1,
+      "ms": 4.794292000000496
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 1,
+      "position": 2,
+      "ms": 5.711165999999139
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 2,
+      "position": 0,
+      "ms": 4.833708000000115
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 2,
+      "position": 1,
+      "ms": 4.671832999998514
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 2,
+      "position": 2,
+      "ms": 4.293458000000101
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 3,
+      "position": 0,
+      "ms": 8.274792000000161
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 3,
+      "position": 1,
+      "ms": 4.92608300000029
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 3,
+      "position": 2,
+      "ms": 5.509500000000116
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 4,
+      "position": 0,
+      "ms": 4.8176669999993464
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 4,
+      "position": 1,
+      "ms": 6.565791999999419
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 4,
+      "position": 2,
+      "ms": 5.125292000000627
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 5,
+      "position": 0,
+      "ms": 5.03650000000016
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 5,
+      "position": 1,
+      "ms": 8.361124999999447
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 5,
+      "position": 2,
+      "ms": 5.819875000001048
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 6,
+      "position": 0,
+      "ms": 6.239167000001544
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 6,
+      "position": 1,
+      "ms": 4.757583000000523
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 6,
+      "position": 2,
+      "ms": 7.172291000000769
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 7,
+      "position": 0,
+      "ms": 4.76537499999904
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 7,
+      "position": 1,
+      "ms": 5.445750000000771
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 7,
+      "position": 2,
+      "ms": 6.626333000000159
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "round": 8,
+      "position": 0,
+      "ms": 4.769916999999623
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "round": 8,
+      "position": 1,
+      "ms": 7.384125000000495
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "round": 8,
+      "position": 2,
+      "ms": 4.034583000000566
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 0,
+      "position": 0,
+      "ms": 7.412540999999692
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 0,
+      "position": 1,
+      "ms": 4.69287500000064
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 0,
+      "position": 2,
+      "ms": 8.440040999999837
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 1,
+      "position": 0,
+      "ms": 4.614250000000538
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 1,
+      "position": 1,
+      "ms": 4.648957999999766
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 1,
+      "position": 2,
+      "ms": 5.1852080000007845
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 2,
+      "position": 0,
+      "ms": 5.139000000001033
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 2,
+      "position": 1,
+      "ms": 5.378125000001091
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 2,
+      "position": 2,
+      "ms": 3.8962090000004537
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 3,
+      "position": 0,
+      "ms": 4.368542000000161
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 3,
+      "position": 1,
+      "ms": 4.487875000000713
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 3,
+      "position": 2,
+      "ms": 5.240958000000319
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 4,
+      "position": 0,
+      "ms": 3.8845000000001164
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 4,
+      "position": 1,
+      "ms": 4.460500000001048
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 4,
+      "position": 2,
+      "ms": 5.219750000000204
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 5,
+      "position": 0,
+      "ms": 4.179874999999811
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 5,
+      "position": 1,
+      "ms": 4.398584000000483
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 5,
+      "position": 2,
+      "ms": 6.899832999999489
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 6,
+      "position": 0,
+      "ms": 5.684000000001106
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 6,
+      "position": 1,
+      "ms": 4.1924999999992
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 6,
+      "position": 2,
+      "ms": 4.5104169999995065
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 7,
+      "position": 0,
+      "ms": 4.454332999999679
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 7,
+      "position": 1,
+      "ms": 4.0057919999999285
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 7,
+      "position": 2,
+      "ms": 7.732208000001265
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "round": 8,
+      "position": 0,
+      "ms": 4.493583999999828
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "round": 8,
+      "position": 1,
+      "ms": 4.517959000000701
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "round": 8,
+      "position": 2,
+      "ms": 3.8322079999998095
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 0,
+      "position": 0,
+      "ms": 127.71520799999962
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 0,
+      "position": 1,
+      "ms": 168.99833299999955
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 0,
+      "position": 2,
+      "ms": 100.06383300000016
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 1,
+      "position": 0,
+      "ms": 176.58066600000166
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 1,
+      "position": 1,
+      "ms": 98.50637499999903
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 1,
+      "position": 2,
+      "ms": 129.31466700000055
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 2,
+      "position": 0,
+      "ms": 99.77654200000143
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 2,
+      "position": 1,
+      "ms": 128.8819170000006
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 2,
+      "position": 2,
+      "ms": 170.52604200000133
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 3,
+      "position": 0,
+      "ms": 125.86724999999933
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 3,
+      "position": 1,
+      "ms": 146.3682919999992
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 3,
+      "position": 2,
+      "ms": 100.42670899999939
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 4,
+      "position": 0,
+      "ms": 148.6591249999983
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 4,
+      "position": 1,
+      "ms": 105.37895899999967
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 4,
+      "position": 2,
+      "ms": 128.67549999999937
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 5,
+      "position": 0,
+      "ms": 95.59350000000086
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 5,
+      "position": 1,
+      "ms": 133.83395799999926
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 5,
+      "position": 2,
+      "ms": 146.80245900000045
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 6,
+      "position": 0,
+      "ms": 122.13425000000097
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 6,
+      "position": 1,
+      "ms": 150.53808299999946
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 6,
+      "position": 2,
+      "ms": 103.97712500000125
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 7,
+      "position": 0,
+      "ms": 153.5552090000001
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 7,
+      "position": 1,
+      "ms": 102.30833300000086
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 7,
+      "position": 2,
+      "ms": 128.00358400000005
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "round": 8,
+      "position": 0,
+      "ms": 96.04345899999862
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "round": 8,
+      "position": 1,
+      "ms": 127.27041699999972
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "round": 8,
+      "position": 2,
+      "ms": 146.6722090000003
+    }
+  ],
+  "summaries": [
+    {
+      "case": "history-page-0",
+      "variant": "umap",
+      "n": 9,
+      "medianMs": 13.785249999998996,
+      "q1Ms": 11.87816600000042,
+      "q3Ms": 15.008208000001105
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b1-checked",
+      "n": 9,
+      "medianMs": 11.90112500000032,
+      "q1Ms": 10.286665999999968,
+      "q3Ms": 12.465666999998575
+    },
+    {
+      "case": "history-page-0",
+      "variant": "b2-graphql",
+      "n": 9,
+      "medianMs": 11.586166999999477,
+      "q1Ms": 10.974208999999973,
+      "q3Ms": 11.790124999999534
+    },
+    {
+      "case": "history-page-20",
+      "variant": "umap",
+      "n": 9,
+      "medianMs": 8.297458000000915,
+      "q1Ms": 7.99829200000022,
+      "q3Ms": 9.47674999999981
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b1-checked",
+      "n": 9,
+      "medianMs": 6.872750000000451,
+      "q1Ms": 6.831000000000131,
+      "q3Ms": 7.7997919999997976
+    },
+    {
+      "case": "history-page-20",
+      "variant": "b2-graphql",
+      "n": 9,
+      "medianMs": 8.446792000000642,
+      "q1Ms": 7.310040999998819,
+      "q3Ms": 9.180833999998868
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "umap",
+      "n": 9,
+      "medianMs": 6.239167000001544,
+      "q1Ms": 5.56183400000009,
+      "q3Ms": 7.384125000000495
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b1-checked",
+      "n": 9,
+      "medianMs": 4.757583000000523,
+      "q1Ms": 4.299667000001136,
+      "q3Ms": 4.8176669999993464
+    },
+    {
+      "case": "null-presence-false",
+      "variant": "b2-graphql",
+      "n": 9,
+      "medianMs": 5.03650000000016,
+      "q1Ms": 4.794292000000496,
+      "q3Ms": 5.509500000000116
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "umap",
+      "n": 9,
+      "medianMs": 5.219750000000204,
+      "q1Ms": 4.517959000000701,
+      "q3Ms": 5.684000000001106
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b1-checked",
+      "n": 9,
+      "medianMs": 4.454332999999679,
+      "q1Ms": 3.8962090000004537,
+      "q3Ms": 4.614250000000538
+    },
+    {
+      "case": "null-presence-true",
+      "variant": "b2-graphql",
+      "n": 9,
+      "medianMs": 4.5104169999995065,
+      "q1Ms": 4.460500000001048,
+      "q3Ms": 5.139000000001033
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "umap",
+      "n": 9,
+      "medianMs": 128.00358400000005,
+      "q1Ms": 127.27041699999972,
+      "q3Ms": 128.8819170000006
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b1-checked",
+      "n": 9,
+      "medianMs": 150.53808299999946,
+      "q1Ms": 146.80245900000045,
+      "q3Ms": 168.99833299999955
+    },
+    {
+      "case": "relation-filtered-page",
+      "variant": "b2-graphql",
+      "n": 9,
+      "medianMs": 100.06383300000016,
+      "q1Ms": 98.50637499999903,
+      "q3Ms": 102.30833300000086
+    }
+  ],
+  "finishedAt": "2026-10-03T14:04:50.346Z"
+}

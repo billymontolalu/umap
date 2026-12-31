@@ -1,0 +1,688 @@
+{
+  "datasources": {
+    "d5SocialSql": {
+      "name": "d5SocialSql",
+      "provider": "postgresql",
+      "providerKind": "sql",
+      "config": {
+        "provider": "postgresql",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "D5_SOCIAL_SQL_URL"
+            }
+          ]
+        }
+      }
+    },
+    "d5SocialGraph": {
+      "name": "d5SocialGraph",
+      "provider": "neo4j",
+      "providerKind": "neo4j",
+      "config": {
+        "provider": "neo4j",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "D5_SOCIAL_GRAPH_URL"
+            }
+          ]
+        },
+        "username": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "D5_SOCIAL_GRAPH_USER"
+            }
+          ]
+        },
+        "password": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "D5_SOCIAL_GRAPH_PASS"
+            }
+          ]
+        }
+      }
+    },
+    "d5SocialDocs": {
+      "name": "d5SocialDocs",
+      "provider": "mongodb",
+      "providerKind": "mongodb",
+      "config": {
+        "provider": "mongodb",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "D5_SOCIAL_DOCS_URL"
+            }
+          ]
+        },
+        "database": "d5_social"
+      }
+    }
+  },
+  "enums": {},
+  "types": {
+    "ActivityPost": {
+      "name": "ActivityPost",
+      "fields": {
+        "postId": {
+          "name": "postId",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "post_id"
+        },
+        "forumName": {
+          "name": "forumName",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "forum_name"
+        },
+        "contentSnippet": {
+          "name": "contentSnippet",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "content_snippet"
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "created_at"
+        },
+        "dominantTag": {
+          "name": "dominantTag",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "dominant_tag"
+        }
+      }
+    },
+    "ActivitySummary": {
+      "name": "ActivitySummary",
+      "fields": {
+        "postCount": {
+          "name": "postCount",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "post_count"
+        },
+        "commentCount": {
+          "name": "commentCount",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "comment_count"
+        },
+        "primaryTag": {
+          "name": "primaryTag",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "primary_tag"
+        },
+        "lastActivityAt": {
+          "name": "lastActivityAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "last_activity_at"
+        }
+      }
+    }
+  },
+  "models": {
+    "Person": {
+      "name": "Person",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "d5SocialSql",
+        "provider": "postgresql",
+        "providerKind": "sql",
+        "kind": "table",
+        "name": "persons",
+        "schema": "public"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "firstName": {
+          "name": "firstName",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "first_name"
+        },
+        "lastName": {
+          "name": "lastName",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "last_name"
+        },
+        "gender": {
+          "name": "gender",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "birthday": {
+          "name": "birthday",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "creationDate": {
+          "name": "creationDate",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "creation_date"
+        },
+        "locationCityId": {
+          "name": "locationCityId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "location_city_id"
+        },
+        "graphProfile": {
+          "name": "graphProfile",
+          "kind": "relation",
+          "type": "PersonGraphProfile",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "PersonGraphProfile",
+            "targetModel": "PersonGraphProfile",
+            "owner": false,
+            "sourceFields": [],
+            "targetFields": [],
+            "crossSource": true
+          }
+        },
+        "activityBundle": {
+          "name": "activityBundle",
+          "kind": "relation",
+          "type": "PersonActivityBundle",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "PersonActivityBundle",
+            "targetModel": "PersonActivityBundle",
+            "owner": false,
+            "sourceFields": [],
+            "targetFields": [],
+            "crossSource": true
+          }
+        }
+      },
+      "indexes": []
+    },
+    "PersonGraphProfile": {
+      "name": "PersonGraphProfile",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "d5SocialGraph",
+        "provider": "neo4j",
+        "providerKind": "neo4j",
+        "kind": "node",
+        "name": "PersonGraphProfile"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "profile_id"
+        },
+        "personId": {
+          "name": "personId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": false,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "person_id"
+        },
+        "speaks": {
+          "name": "speaks",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "emailCount": {
+          "name": "emailCount",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "email_count"
+        },
+        "knowsCount": {
+          "name": "knowsCount",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "knows_count"
+        },
+        "interestTagCount": {
+          "name": "interestTagCount",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "interest_tag_count"
+        },
+        "lastActivityAt": {
+          "name": "lastActivityAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "last_activity_at"
+        },
+        "person": {
+          "name": "person",
+          "kind": "relation",
+          "type": "Person",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "PersonGraphProfile",
+            "targetModel": "Person",
+            "owner": true,
+            "sourceFields": [
+              "personId"
+            ],
+            "targetFields": [
+              "id"
+            ],
+            "crossSource": true
+          }
+        },
+        "recommendations": {
+          "name": "recommendations",
+          "kind": "relation",
+          "type": "FriendRecommendation",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "GraphProfileRecommendations",
+            "targetModel": "FriendRecommendation",
+            "owner": false,
+            "sourceFields": [],
+            "targetFields": [],
+            "crossSource": false
+          }
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "personId"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "PersonActivityBundle": {
+      "name": "PersonActivityBundle",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "d5SocialDocs",
+        "provider": "mongodb",
+        "providerKind": "mongodb",
+        "kind": "collection",
+        "name": "personActivityBundles"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "_id"
+        },
+        "personId": {
+          "name": "personId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": false,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "person_id"
+        },
+        "topTags": {
+          "name": "topTags",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "top_tags"
+        },
+        "recentPosts": {
+          "name": "recentPosts",
+          "kind": "type",
+          "type": "ActivityPost",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "recent_posts"
+        },
+        "recentComments": {
+          "name": "recentComments",
+          "kind": "type",
+          "type": "ActivityPost",
+          "arity": "list",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "recent_comments"
+        },
+        "activitySummary": {
+          "name": "activitySummary",
+          "kind": "type",
+          "type": "ActivitySummary",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "activity_summary"
+        },
+        "person": {
+          "name": "person",
+          "kind": "relation",
+          "type": "Person",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "PersonActivityBundle",
+            "targetModel": "Person",
+            "owner": true,
+            "sourceFields": [
+              "personId"
+            ],
+            "targetFields": [
+              "id"
+            ],
+            "crossSource": true
+          }
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "personId"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "FriendRecommendation": {
+      "name": "FriendRecommendation",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "d5SocialGraph",
+        "provider": "neo4j",
+        "providerKind": "neo4j",
+        "kind": "node",
+        "name": "FriendRecommendation"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "recommendation_id"
+        },
+        "profileId": {
+          "name": "profileId",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "profile_id"
+        },
+        "candidatePersonId": {
+          "name": "candidatePersonId",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": true,
+          "isUpdatedAt": false,
+          "mappedName": "candidate_person_id"
+        },
+        "score": {
+          "name": "score",
+          "kind": "scalar",
+          "type": "Float",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "reasonTag": {
+          "name": "reasonTag",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "reason_tag"
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "mappedName": "created_at"
+        },
+        "profile": {
+          "name": "profile",
+          "kind": "relation",
+          "type": "PersonGraphProfile",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false,
+          "relation": {
+            "name": "GraphProfileRecommendations",
+            "targetModel": "PersonGraphProfile",
+            "owner": true,
+            "sourceFields": [
+              "profileId"
+            ],
+            "targetFields": [
+              "id"
+            ],
+            "crossSource": false
+          }
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "profileId"
+          ],
+          "unique": false
+        },
+        {
+          "fields": [
+            "candidatePersonId"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  },
+  "typeOrder": [
+    "ActivityPost",
+    "ActivitySummary"
+  ],
+  "modelOrder": [
+    "Person",
+    "PersonGraphProfile",
+    "PersonActivityBundle",
+    "FriendRecommendation"
+  ]
+}

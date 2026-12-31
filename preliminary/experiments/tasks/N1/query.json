@@ -1,0 +1,12 @@
+{
+  "modelName": "User",
+  "action": "findMany",
+  "args": {
+    "select": {
+      "id": true
+    },
+    "include": {
+      "sessions": true
+    }
+  }
+}

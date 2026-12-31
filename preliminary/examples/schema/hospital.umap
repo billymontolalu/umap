@@ -1,0 +1,27 @@
+generator client {
+  provider     = "umap-client-js"
+  output       = "./generated-hospital"
+  runtime      = "bun"
+  moduleFormat = "esm"
+}
+
+datasource hospitalSql {
+  provider = "mysql"
+  url      = env("HOSPITAL_DB_URL")
+}
+
+model HeroSlide {
+  id          Int      @id
+  title       String
+  subtitle    String?
+  description String?
+  ctaText     String?
+  ctaLink     String?
+  imageUrl    String
+  order       Int
+  isActive    Boolean
+  createdAt   DateTime
+  updatedAt   DateTime
+
+  @@source(hospitalSql, kind: "table", name: "HeroSlide")
+}

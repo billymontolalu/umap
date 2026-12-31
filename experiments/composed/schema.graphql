@@ -1,0 +1,5 @@
+scalar SafeInt
+type Profile { bio: String }
+type Session { id: String! device: String! }
+type User { id: SafeInt! email: String! profile: Profile sessions: [Session!]! }
+type Query { overview: [User!]! filteredPage: [User!]! sqlControl: [User!]! }

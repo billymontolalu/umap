@@ -1,0 +1,8 @@
+{
+  "taskId": "V1",
+  "title": "Embedded projection validation",
+  "summary": "Session selection with nested embedded MongoDB fields and list-embedded history projection.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "conforms"
+}

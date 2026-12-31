@@ -1,0 +1,12 @@
+{
+  "modelName": "Person",
+  "action": "findMany",
+  "args": {
+    "where": {
+      "graphProfile": true
+    },
+    "select": {
+      "id": true
+    }
+  }
+}

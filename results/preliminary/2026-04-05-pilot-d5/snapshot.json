@@ -1,0 +1,212 @@
+{
+  "snapshotId": "2026-04-05-pilot-d5",
+  "createdAt": "2026-04-05T08:24:19.381Z",
+  "runIds": {
+    "schemaValidation": "2026-04-05-pilot-d5-schema",
+    "scalarDifferential": "2026-04-05-pilot-d5-scalar",
+    "negativeScalarValidation": "2026-04-05-pilot-d5-scalar-negative",
+    "validation": "2026-04-05-pilot-d5-validation",
+    "benchmark": "2026-04-05-pilot-d5-benchmark",
+    "baseline": "2026-04-05-pilot-d5-baseline"
+  },
+  "schemaValidation": {
+    "totalCases": 6,
+    "passedCases": 6,
+    "passRate": 1
+  },
+  "scalarDifferential": {
+    "totalSamples": 3,
+    "passedSamples": 3,
+    "passRate": 1,
+    "providers": [
+      {
+        "providerKind": "mongodb",
+        "passRate": 1
+      },
+      {
+        "providerKind": "neo4j",
+        "passRate": 1
+      },
+      {
+        "providerKind": "sql",
+        "passRate": 1
+      }
+    ]
+  },
+  "negativeScalarValidation": {
+    "totalCases": 6,
+    "passedCases": 6,
+    "passRate": 1,
+    "providers": [
+      {
+        "providerKind": "mongodb",
+        "passRate": 1
+      },
+      {
+        "providerKind": "neo4j",
+        "passRate": 1
+      },
+      {
+        "providerKind": "sql",
+        "passRate": 1
+      }
+    ]
+  },
+  "validation": {
+    "totalSamples": 45,
+    "passedSamples": 45,
+    "passRate": 1,
+    "typeWitnessPassRate": 1,
+    "perTask": [
+      {
+        "taskId": "N1",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N2",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N3",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N4",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N5",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N6",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N7",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "N8",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T1",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T10",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T2",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T5",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T8",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "T9",
+        "passRate": 1,
+        "sampleCount": 3
+      },
+      {
+        "taskId": "V1",
+        "passRate": 1,
+        "sampleCount": 3
+      }
+    ]
+  },
+  "benchmark": {
+    "totalRuns": 8,
+    "scenarioCount": 4,
+    "scenarios": [
+      {
+        "workloadId": "W2",
+        "scenarioId": "users_1000__sessions_3__profileEvery_2",
+        "totalAvgMs": 5.578853999999993,
+        "totalP95Ms": 5.657999999999987,
+        "executorAvgMs": 1.506541499999983,
+        "executorP95Ms": 1.644207999999992
+      },
+      {
+        "workloadId": "W2",
+        "scenarioId": "users_250__sessions_3__profileEvery_2",
+        "totalAvgMs": 2.8240835000000004,
+        "totalP95Ms": 3.1459580000000074,
+        "executorAvgMs": 1.0415835000000015,
+        "executorP95Ms": 1.559582999999975
+      },
+      {
+        "workloadId": "W6",
+        "scenarioId": "persons_1000__posts_3__profileEvery_2",
+        "totalAvgMs": 3.841374999999985,
+        "totalP95Ms": 4.616332999999997,
+        "executorAvgMs": 1.987103999999988,
+        "executorP95Ms": 2.157999000000018
+      },
+      {
+        "workloadId": "W6",
+        "scenarioId": "persons_250__posts_3__profileEvery_2",
+        "totalAvgMs": 0.7285624999999953,
+        "totalP95Ms": 0.8024159999999938,
+        "executorAvgMs": 0.5646659999999741,
+        "executorP95Ms": 0.6334569999999644
+      }
+    ]
+  },
+  "baseline": {
+    "totalTasks": 4,
+    "passedTasks": 4,
+    "passRate": 1,
+    "avgGlueLoc": 21.5,
+    "tasks": [
+      {
+        "baselineId": "B1",
+        "taskId": "T1",
+        "datasetId": "D1",
+        "avgGlueLoc": 30,
+        "avgRuntimeDefectCount": 0
+      },
+      {
+        "baselineId": "B1",
+        "taskId": "T2",
+        "datasetId": "D1",
+        "avgGlueLoc": 24,
+        "avgRuntimeDefectCount": 0
+      },
+      {
+        "baselineId": "B1",
+        "taskId": "T4",
+        "datasetId": "D0",
+        "avgGlueLoc": 16,
+        "avgRuntimeDefectCount": 0
+      },
+      {
+        "baselineId": "B1",
+        "taskId": "T5",
+        "datasetId": "D3",
+        "avgGlueLoc": 16,
+        "avgRuntimeDefectCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "email": "ada@umap.dev",
+    "id": 1,
+    "profile": {
+      "bio": "Graph engineer"
+    },
+    "sessions": [
+      {
+        "device": "MacBook Pro",
+        "id": "session_1"
+      },
+      {
+        "device": "iPhone",
+        "id": "session_2"
+      }
+    ]
+  },
+  {
+    "email": "linus@umap.dev",
+    "id": 2,
+    "profile": null,
+    "sessions": [
+      {
+        "device": "Linux Workstation",
+        "id": "session_3"
+      }
+    ]
+  }
+]

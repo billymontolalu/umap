@@ -1,0 +1,12 @@
+{
+  "modelName": "User",
+  "action": "findMany",
+  "args": {
+    "where": {
+      "profile": true
+    },
+    "select": {
+      "id": true
+    }
+  }
+}

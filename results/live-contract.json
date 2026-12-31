@@ -1,0 +1,3109 @@
+{
+  "suite": "live-contract-v1",
+  "evidence": "live-server-correctness",
+  "startedAt": "2026-09-30T23:28:06.765Z",
+  "status": "passed",
+  "images": {
+    "mysql": "mysql:8.4",
+    "mongodb": "mongo:7.0",
+    "neo4j": "neo4j:5.26-community"
+  },
+  "bun": "1.4.2",
+  "arch": "arm64",
+  "platform": "darwin",
+  "fixtureHash": "4a48e70197573cbf438ec25d5285d870e9997ac95c5d614fe1a0674f8ee9c329",
+  "runnerHash": "4bf63d149b20052ff7cfdc8abcf7f4f9641eacb1168e3cddd99f9cbc7b768d86",
+  "runtimeHashes": {
+    "cli/benchmark-cross-source.ts": "13b5ff3ed876ba173c33a5fbdec9acfa36649de8b88061995ae33b736de909fa",
+    "cli/benchmark-d5-social.ts": "eb2469b5f02837e68b1e4786e7a91277809062b4b7de142a123bd9c39ecb1d78",
+    "cli/generate-client.ts": "9d29e63e0bfa7e74b3715ac2b5ed410b2fd9bf101917769f26d61732679f8f46",
+    "cli/print-ast.ts": "079045cc859b3c033b2f5fd9263f1b1c3adfef8a02980dd721bcc7e2e6b9e6b5",
+    "cli/print-graph.ts": "a70e8dcade260a0252865d722c10b7fe3cbd68126e4b861b230e499ee91df7c7",
+    "cli/print-plan.ts": "4543d70995a994aaf67c76005fe765fdd1917ddb0cbf661197980eb7bb082389",
+    "cli/run-query.ts": "85c2198abf78932ceeb87b6a351ac0a0f1ed125a6289afff73a9e6bc89be7e32",
+    "cli/validate-schema.ts": "15eaa915419cfcef6d36a652ed4a2d2eded78c3439721926464fc1618c8cd15f",
+    "error-format.ts": "a5d2c407fb25ea1bc19bbb9ccfa69d1ee2ff1aac2f71a15da7b3a2073154eeb0",
+    "experiments/reference-shape.ts": "53cc78710b1fa06c2761f761dc1c785a728f469a2c6c8dbc64511bf7f6367969",
+    "experiments/type-witness.ts": "f1764cea4eb7218208da2b24d680c3abaa56cf083b6123c846971e7ffe9d06f1",
+    "generator/client.ts": "0f3b1312776bf525b0b86deb7948809f61f36a920815b8503cc464fb2788bb35",
+    "index.ts": "f15a4090be86c024c24f9f8cf87e42e93542a8a175bb187e4a829a27068cc7af",
+    "planner/query-plan.ts": "bbbbd0935187b1578ae5de4f5295f578b68414eae7f52c1ee08a91367b2e7714",
+    "planner/write-plan.ts": "18fe5411bcde7f29bd5d1ab543eaf77f72dd5c29467a12ab139391ad2610f8be",
+    "query-inspect.ts": "4a1676ff3fb64a17f371142960e395463388026dd952151937c9f17e41332e73",
+    "runtime/bootstrap.ts": "407679eb048498e7eea2671319615610ef528e4769a8c3e0b679ece56ccdc24d",
+    "runtime/connector.ts": "6abc47d19fcedf7d9a4b24f8fb2471a16032ba340d5b780a7b3aaa02f528b0ab",
+    "runtime/executor.ts": "af74d1e248ac04973fc6a5d8b88517e651c32b3bb12db4b0a51059d59a802414",
+    "runtime/join-key-contract.ts": "cd66c0756652c2f3fd8797a63e4ee356dfa716957abfe58ba9947a3a8803977c",
+    "runtime/memory-connector.ts": "c93791703437da3746c8b74251cbd1bb5af02600d4e3836fa0832de987f4234f",
+    "runtime/mongodb-connector.ts": "6848952c69d76651a44e01bc7cdac480cf18cf9f2b4b2784bd38df19796ba6f9",
+    "runtime/neo4j-connector.ts": "7dbac5ab0385b54de39b828045e9471fdca792d70e3e6aa69e03debc3e648d4a",
+    "runtime/result-contract.ts": "eae97d13726d596cdcbb4f8390cc557013b6da3d9fc515d1d2f557325c2e619a",
+    "runtime/scalar-normalization.ts": "88bdbef30649040d1a67025fb94152993bf5ff71e1a027ed70fcb8c5c044482a",
+    "runtime/sql-connector.ts": "b7549f444c77e5e240f994d878254c794882fb466a1a5c7f31b1f26abbd182a2",
+    "schema/ast.ts": "0a14941d120a9c387685ab18c2d73550c44544eb7af2738ab074845c0723f926",
+    "schema/lexer.ts": "eee2eea03bba477d329089366a82cb95e823a9a9ab39f464f601aec649436cd7",
+    "schema/normalize.ts": "be281ce0390c652c92f3d095a136ec2eb67f247eb1cef53569e77492ef14c2ed",
+    "schema/parser.ts": "c4ee32d84307911d41f8a0d449d6beb4ebc7024de81876294a2fa5926b1ee25d",
+    "schema/validate.ts": "8d99f3854e2da26f799ec7560c95fcb5c3551f564ceb8045597561e2ac4ba685"
+  },
+  "cases": [
+    {
+      "id": "String/native-seed/mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ]
+    },
+    {
+      "id": "String/native-seed/mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ]
+    },
+    {
+      "id": "String/native-seed/neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": "A",
+          "link": "a"
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "link": "A"
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "link": "absent"
+        }
+      ]
+    },
+    {
+      "id": "String/mysql->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": "A",
+          "to_mongodb": {
+            "id": 102,
+            "key": "a"
+          }
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "to_mongodb": {
+            "id": 101,
+            "key": "A"
+          }
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": "A",
+          "to_mongodb": {
+            "id": 102,
+            "key": "a"
+          }
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "to_mongodb": {
+            "id": 101,
+            "key": "A"
+          }
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "String/mysql->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": "A",
+          "to_neo4j": {
+            "id": 202,
+            "key": "a"
+          }
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "to_neo4j": {
+            "id": 201,
+            "key": "A"
+          }
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": "A",
+          "to_neo4j": {
+            "id": 202,
+            "key": "a"
+          }
+        },
+        {
+          "id": 2,
+          "key": "a",
+          "to_neo4j": {
+            "id": 201,
+            "key": "A"
+          }
+        },
+        {
+          "id": 3,
+          "key": "A ",
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": "orphan",
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "String/mongodb->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": "A",
+          "to_mysql": {
+            "id": 2,
+            "key": "a"
+          }
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "to_mysql": {
+            "id": 1,
+            "key": "A"
+          }
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": "A",
+          "to_mysql": {
+            "id": 2,
+            "key": "a"
+          }
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "to_mysql": {
+            "id": 1,
+            "key": "A"
+          }
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "String/mongodb->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": "A",
+          "to_neo4j": {
+            "id": 202,
+            "key": "a"
+          }
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "to_neo4j": {
+            "id": 201,
+            "key": "A"
+          }
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": "A",
+          "to_neo4j": {
+            "id": 202,
+            "key": "a"
+          }
+        },
+        {
+          "id": 102,
+          "key": "a",
+          "to_neo4j": {
+            "id": 201,
+            "key": "A"
+          }
+        },
+        {
+          "id": 103,
+          "key": "A ",
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": "orphan",
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "String/neo4j->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": "A",
+          "to_mysql": {
+            "id": 2,
+            "key": "a"
+          }
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "to_mysql": {
+            "id": 1,
+            "key": "A"
+          }
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": "A",
+          "to_mysql": {
+            "id": 2,
+            "key": "a"
+          }
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "to_mysql": {
+            "id": 1,
+            "key": "A"
+          }
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "String/neo4j->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": "A",
+          "to_mongodb": {
+            "id": 102,
+            "key": "a"
+          }
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "to_mongodb": {
+            "id": 101,
+            "key": "A"
+          }
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": "A",
+          "to_mongodb": {
+            "id": 102,
+            "key": "a"
+          }
+        },
+        {
+          "id": 202,
+          "key": "a",
+          "to_mongodb": {
+            "id": 101,
+            "key": "A"
+          }
+        },
+        {
+          "id": 203,
+          "key": "A ",
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": "orphan",
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "String/mysql/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 1,
+        "key": "A"
+      },
+      "actual": {
+        "id": 1,
+        "key": "A"
+      }
+    },
+    {
+      "id": "String/mysql<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "String/mysql<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "String/mongodb/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 101,
+        "key": "A"
+      },
+      "actual": {
+        "id": 101,
+        "key": "A"
+      }
+    },
+    {
+      "id": "String/mongodb<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "String/mongodb<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "String/neo4j/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 201,
+        "key": "A"
+      },
+      "actual": {
+        "id": 201,
+        "key": "A"
+      }
+    },
+    {
+      "id": "String/neo4j<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "String/neo4j<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "String/three-source-chain",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "String/neo4j/explicit-skip-limit",
+      "pass": true,
+      "expected": [
+        {
+          "id": 202
+        }
+      ],
+      "actual": [
+        {
+          "id": 202
+        }
+      ]
+    },
+    {
+      "id": "String/relation-filter-before-page",
+      "pass": true,
+      "expected": [
+        {
+          "id": 2
+        }
+      ],
+      "actual": [
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "Int/native-seed/mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "link": 41
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "link": 41
+        }
+      ]
+    },
+    {
+      "id": "Int/native-seed/mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "link": 41
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "link": 41
+        }
+      ]
+    },
+    {
+      "id": "Int/native-seed/neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "link": 41
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "link": 9007199254740990
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "link": 9007199254740991
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "link": 41
+        }
+      ]
+    },
+    {
+      "id": "Int/mysql->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "to_mongodb": {
+            "id": 102,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "to_mongodb": {
+            "id": 101,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "to_mongodb": {
+            "id": 102,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "to_mongodb": {
+            "id": 101,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "Int/mysql->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "to_neo4j": {
+            "id": 202,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "to_neo4j": {
+            "id": 201,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": 9007199254740991,
+          "to_neo4j": {
+            "id": 202,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 2,
+          "key": 9007199254740990,
+          "to_neo4j": {
+            "id": 201,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 3,
+          "key": -9007199254740991,
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": 42,
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "Int/mongodb->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "to_mysql": {
+            "id": 2,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "to_mysql": {
+            "id": 1,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "to_mysql": {
+            "id": 2,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "to_mysql": {
+            "id": 1,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "Int/mongodb->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "to_neo4j": {
+            "id": 202,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "to_neo4j": {
+            "id": 201,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": 9007199254740991,
+          "to_neo4j": {
+            "id": 202,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 102,
+          "key": 9007199254740990,
+          "to_neo4j": {
+            "id": 201,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 103,
+          "key": -9007199254740991,
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": 42,
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "Int/neo4j->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "to_mysql": {
+            "id": 2,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "to_mysql": {
+            "id": 1,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "to_mysql": {
+            "id": 2,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "to_mysql": {
+            "id": 1,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "Int/neo4j->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "to_mongodb": {
+            "id": 102,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "to_mongodb": {
+            "id": 101,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": 9007199254740991,
+          "to_mongodb": {
+            "id": 102,
+            "key": 9007199254740990
+          }
+        },
+        {
+          "id": 202,
+          "key": 9007199254740990,
+          "to_mongodb": {
+            "id": 101,
+            "key": 9007199254740991
+          }
+        },
+        {
+          "id": 203,
+          "key": -9007199254740991,
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": 42,
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "Int/mysql/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 1,
+        "key": 9007199254740991
+      },
+      "actual": {
+        "id": 1,
+        "key": 9007199254740991
+      }
+    },
+    {
+      "id": "Int/mysql<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "Int/mysql<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "Int/mongodb/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 101,
+        "key": 9007199254740991
+      },
+      "actual": {
+        "id": 101,
+        "key": 9007199254740991
+      }
+    },
+    {
+      "id": "Int/mongodb<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "Int/mongodb<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "Int/neo4j/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 201,
+        "key": 9007199254740991
+      },
+      "actual": {
+        "id": 201,
+        "key": 9007199254740991
+      }
+    },
+    {
+      "id": "Int/neo4j<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "Int/neo4j<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "Int/three-source-chain",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Int/neo4j/explicit-skip-limit",
+      "pass": true,
+      "expected": [
+        {
+          "id": 202
+        }
+      ],
+      "actual": [
+        {
+          "id": 202
+        }
+      ]
+    },
+    {
+      "id": "Int/relation-filter-before-page",
+      "pass": true,
+      "expected": [
+        {
+          "id": 2
+        }
+      ],
+      "actual": [
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "BigInt/native-seed/mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BigInt/native-seed/mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BigInt/native-seed/neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "link": {
+            "$bigint": "9007199254740992"
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "link": {
+            "$bigint": "9007199254740993"
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "link": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "link": {
+            "$bigint": "41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mysql->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mongodb": {
+            "id": 102,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mongodb": {
+            "id": 101,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mongodb": {
+            "id": 102,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mongodb": {
+            "id": 101,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mongodb": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mysql->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_neo4j": {
+            "id": 202,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_neo4j": {
+            "id": 201,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_neo4j": {
+            "id": 202,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_neo4j": {
+            "id": 201,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_neo4j": null
+        },
+        {
+          "id": 4,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mongodb->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mysql": {
+            "id": 2,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mysql": {
+            "id": 1,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mysql": {
+            "id": 2,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mysql": {
+            "id": 1,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mysql": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mongodb->neo4j",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_neo4j": {
+            "id": 202,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_neo4j": {
+            "id": 201,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_neo4j": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_neo4j": {
+            "id": 202,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 102,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_neo4j": {
+            "id": 201,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 103,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_neo4j": null
+        },
+        {
+          "id": 104,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_neo4j": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/neo4j->mysql",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mysql": {
+            "id": 2,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mysql": {
+            "id": 1,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mysql": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mysql": {
+            "id": 2,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mysql": {
+            "id": 1,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mysql": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mysql": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/neo4j->mongodb",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mongodb": {
+            "id": 102,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mongodb": {
+            "id": 101,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mongodb": null
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "key": {
+            "$bigint": "9007199254740993"
+          },
+          "to_mongodb": {
+            "id": 102,
+            "key": {
+              "$bigint": "9007199254740992"
+            }
+          }
+        },
+        {
+          "id": 202,
+          "key": {
+            "$bigint": "9007199254740992"
+          },
+          "to_mongodb": {
+            "id": 101,
+            "key": {
+              "$bigint": "9007199254740993"
+            }
+          }
+        },
+        {
+          "id": 203,
+          "key": {
+            "$bigint": "-9007199254740993"
+          },
+          "to_mongodb": null
+        },
+        {
+          "id": 204,
+          "key": {
+            "$bigint": "42"
+          },
+          "to_mongodb": null
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mysql/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 1,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      },
+      "actual": {
+        "id": 1,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      }
+    },
+    {
+      "id": "BigInt/mysql<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_mongodb": []
+        },
+        {
+          "id": 4,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mysql<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "from_neo4j": []
+        },
+        {
+          "id": 4,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mongodb/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 101,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      },
+      "actual": {
+        "id": 101,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      }
+    },
+    {
+      "id": "BigInt/mongodb<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_mysql": []
+        },
+        {
+          "id": 104,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/mongodb<-neo4j/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 101,
+          "from_neo4j": [
+            {
+              "id": 202
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "from_neo4j": [
+            {
+              "id": 201
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "from_neo4j": []
+        },
+        {
+          "id": 104,
+          "from_neo4j": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/neo4j/unique-key",
+      "pass": true,
+      "expected": {
+        "id": 201,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      },
+      "actual": {
+        "id": 201,
+        "key": {
+          "$bigint": "9007199254740993"
+        }
+      }
+    },
+    {
+      "id": "BigInt/neo4j<-mysql/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mysql": [
+            {
+              "id": 2
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mysql": [
+            {
+              "id": 1
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mysql": []
+        },
+        {
+          "id": 204,
+          "from_mysql": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/neo4j<-mongodb/many",
+      "pass": true,
+      "expected": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ],
+      "actual": [
+        {
+          "id": 201,
+          "from_mongodb": [
+            {
+              "id": 102
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "from_mongodb": [
+            {
+              "id": 101
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "from_mongodb": []
+        },
+        {
+          "id": 204,
+          "from_mongodb": []
+        }
+      ]
+    },
+    {
+      "id": "BigInt/three-source-chain",
+      "pass": true,
+      "expected": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "to_mongodb": {
+            "id": 102,
+            "to_neo4j": {
+              "id": 201
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "BigInt/neo4j/explicit-skip-limit",
+      "pass": true,
+      "expected": [
+        {
+          "id": 202
+        }
+      ],
+      "actual": [
+        {
+          "id": 202
+        }
+      ]
+    },
+    {
+      "id": "BigInt/relation-filter-before-page",
+      "pass": true,
+      "expected": [
+        {
+          "id": 2
+        }
+      ],
+      "actual": [
+        {
+          "id": 2
+        }
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "name": "umap-live-mysql-3338-f4fad394",
+      "imageId": "sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af"
+    },
+    {
+      "name": "umap-live-mongo-3338-16f8d023",
+      "imageId": "sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca"
+    },
+    {
+      "name": "umap-live-neo4j-3338-9187e7ac",
+      "imageId": "sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93"
+    }
+  ],
+  "imageDigests": {
+    "mysql": "[\"mysql@sha256:c831a0f11348d402b43d77453e17d770be2eef356615a2823fe0f5a0d6c8b9af\"]",
+    "mongodb": "[\"mongo@sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca\"]",
+    "neo4j": "[\"neo4j@sha256:5eb12ad77fa46ab73e23df9ea1f43f5c0f2a79523435577648e046be042b9b93\"]"
+  },
+  "versions": {
+    "mysql": "8.4.10",
+    "mongodb": "7.0.43",
+    "neo4j": "5.26.31"
+  },
+  "finishedAt": "2026-09-30T23:28:13.890Z",
+  "passed": 63,
+  "failed": 0,
+  "cleanup": "requested removal of all containers created by this run"
+}

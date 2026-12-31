@@ -1,0 +1,8 @@
+{
+  "taskId": "T2",
+  "title": "Cross-source relation filtering",
+  "summary": "User filtering through profile.bio and sessions.device with a flat projected payload.",
+  "datasetId": "D1",
+  "schemaId": "social-app",
+  "expectedOutcome": "conforms"
+}

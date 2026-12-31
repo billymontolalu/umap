@@ -1,0 +1,25 @@
+{
+  "modelName": "Session",
+  "action": "findMany",
+  "args": {
+    "orderBy": {
+      "id": "asc"
+    },
+    "select": {
+      "id": true,
+      "device": true,
+      "meta": {
+        "location": {
+          "city": true,
+          "countryCode": true
+        }
+      },
+      "history": {
+        "location": {
+          "city": true
+        }
+      },
+      "expiresAt": true
+    }
+  }
+}

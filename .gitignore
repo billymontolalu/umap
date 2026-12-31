@@ -1,0 +1,33 @@
+# Local dependencies, credentials and tool caches
+node_modules/
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+*.log
+coverage/
+dist/
+# New experiments, local datasets and generated records
+.tmp/
+tmp/
+output/
+outputs/
+artifacts/
+datasets/
+prepared/
+ml-100k*/
+ml-100k*
+u.data
+u.user
+u.item
+u.genre
+u.occupation
+u.info
+u*.base
+u*.test
+*.jsonl
+*.zip
+*.tar*
+*.gz

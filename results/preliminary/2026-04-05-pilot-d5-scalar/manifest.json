@@ -1,0 +1,33 @@
+{
+  "runId": "2026-04-05-pilot-d5-scalar",
+  "suite": "validation",
+  "scriptName": "run-scalar-differential",
+  "argv": [
+    "--run-id=2026-04-05-pilot-d5-scalar",
+    "--json"
+  ],
+  "cwd": ".",
+  "createdAt": "2026-04-05T08:23:55.648Z",
+  "git": {
+    "commit": "0b942add16720f1c9bd3cc3e063bbd363b8ac861",
+    "branch": "main"
+  },
+  "selection": {
+    "taskIds": [],
+    "datasetIds": [
+      "D0"
+    ],
+    "schemaIds": [
+      "scalar-mapping-v1"
+    ],
+    "sampleIds": [
+      "mongo_decimal_to_string",
+      "neo4j_decimal_to_string",
+      "sql_decimal_to_string"
+    ],
+    "seeds": [
+      0
+    ]
+  },
+  "tasks": []
+}

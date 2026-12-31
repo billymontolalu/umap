@@ -1,0 +1,8 @@
+{
+  "taskId": "T10",
+  "title": "D5 graph recommendation traversal",
+  "summary": "Person traversal through graphProfile into nested recommendations with a cross-source generated payload shape.",
+  "datasetId": "D5",
+  "schemaId": "d5-social",
+  "expectedOutcome": "conforms"
+}

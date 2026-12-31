@@ -1,0 +1,14 @@
+{
+  "modelName": "User",
+  "action": "findUnique",
+  "args": {
+    "where": {
+      "id": 1,
+      "email": "user1@umap.dev"
+    },
+    "select": {
+      "id": true,
+      "email": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+query History($title: Boolean!) {
+ history { id ratings { score movie { title @include(if: $title) releaseDate } } }
+}
+query Filtered { filtered { id } }
+query GenreHistory { genreHistory { id ratings { score movie { genres { name } } } } }

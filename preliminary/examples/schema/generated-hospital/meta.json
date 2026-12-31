@@ -1,0 +1,154 @@
+{
+  "datasources": {
+    "hospitalSql": {
+      "name": "hospitalSql",
+      "provider": "mysql",
+      "providerKind": "sql",
+      "config": {
+        "provider": "mysql",
+        "url": {
+          "kind": "function_call",
+          "callee": "env",
+          "args": [
+            {
+              "kind": "argument",
+              "value": "HOSPITAL_DB_URL"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "enums": {},
+  "types": {},
+  "models": {
+    "HeroSlide": {
+      "name": "HeroSlide",
+      "idFieldName": "id",
+      "source": {
+        "datasourceName": "hospitalSql",
+        "provider": "mysql",
+        "providerKind": "sql",
+        "kind": "table",
+        "name": "HeroSlide"
+      },
+      "fields": {
+        "id": {
+          "name": "id",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": true,
+          "isUnique": true,
+          "isIndexed": true,
+          "isUpdatedAt": false
+        },
+        "title": {
+          "name": "title",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "description": {
+          "name": "description",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "ctaText": {
+          "name": "ctaText",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "ctaLink": {
+          "name": "ctaLink",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "optional",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "imageUrl": {
+          "name": "imageUrl",
+          "kind": "scalar",
+          "type": "String",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "order": {
+          "name": "order",
+          "kind": "scalar",
+          "type": "Int",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "isActive": {
+          "name": "isActive",
+          "kind": "scalar",
+          "type": "Boolean",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "kind": "scalar",
+          "type": "DateTime",
+          "arity": "required",
+          "isId": false,
+          "isUnique": false,
+          "isIndexed": false,
+          "isUpdatedAt": false
+        }
+      },
+      "indexes": []
+    }
+  },
+  "typeOrder": [],
+  "modelOrder": [
+    "HeroSlide"
+  ]
+}

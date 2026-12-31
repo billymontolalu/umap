@@ -1,0 +1,10 @@
+datasource graph {
+  provider = "neo4j"
+  url = env("GRAPH_URL")
+}
+
+model User {
+  id Int @id
+
+  @@source(graph, kind: "table", name: "users")
+}

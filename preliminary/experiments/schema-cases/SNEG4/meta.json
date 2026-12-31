@@ -1,0 +1,10 @@
+{
+  "caseId": "SNEG4",
+  "title": "Cross-source relation without owner",
+  "summary": "A cross-source relation declared without an owner side should be rejected.",
+  "expectedOutcome": "rejects",
+  "expectedBoundary": "validate",
+  "expectedDiagnosticCodes": [
+    "cross_source_relation_requires_owner"
+  ]
+}
